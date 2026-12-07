@@ -70,6 +70,12 @@ document.addEventListener('DOMContentLoaded', async function() {
 
     const manifest = JSON.parse(manifestEl.textContent);
     let template = JSON.parse(templateEl.textContent);
+    const carleyPhoto = /(<div sc-camel-on-mouse-enter="\{\{ hover\.carley \}\}"[\s\S]*?<span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0\.1em;color:#7E786C">)photo(<\/span><\/div>)/;
+    if (!carleyPhoto.test(template)) throw new Error('Carley image placeholder not found');
+    template = template.replace(carleyPhoto, '$1<img src="images/Carley.jpeg" alt="Dr. Carley Corrado" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block">$2');
+    const janinePhoto = /(<div sc-camel-on-mouse-enter="\{\{ hover\.janine \}\}"[\s\S]*?<span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0\.1em;color:#7E786C">)photo(<\/span><\/div>)/;
+    if (!janinePhoto.test(template)) throw new Error('Janine image placeholder not found');
+    template = template.replace(janinePhoto, '$1<img src="images/J9theAngel.jpeg" alt="Janine Cook, j9 the Angel" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block">$2');
 
     // Nested page bundles (iframe targets). Each ships ONCE, in the ROOT
     // document's manifest; frame srcs carry an about:blank#<uuid> marker
