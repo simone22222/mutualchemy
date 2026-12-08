@@ -145,6 +145,48 @@ document.addEventListener('DOMContentLoaded', async function() {
 `;
     if (!/<\/body>/i.test(template)) throw new Error('Template </body> not found for reveal snippet');
     template = template.replace(/<\/body>/i, revealSnippet + '</body>');
+
+    // Page-wide banner above "What to expect": swap the forest image for a silent looping video.
+    // Same height and gradient fades as the image it replaces; the poster shows until the video plays.
+    // The video file is not requested until the visitor starts scrolling (data-src -> src), to keep first load light.
+    const bannerDiv = /<div style="height: clamp\(100px,22vw,300px\);[^"]*16ec6ef9-e077-4d0a-a542-3c5b960c3810[^"]*"><\/div>/;
+    if (!bannerDiv.test(template)) throw new Error('Banner image placeholder not found');
+    template = template.replace(bannerDiv,
+      '<div style="position:relative;height:clamp(100px,22vw,300px);overflow:hidden;background:#0C0B09">' +
+        '<video data-mx-autoplay data-src="images/retreat-banner.mp4" poster="images/retreat-banner-poster.jpg" muted loop playsinline preload="none" aria-hidden="true" ' +
+          'style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block"></video>' +
+        '<div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#13110D 0%,rgba(12,11,9,0) 30%,rgba(12,11,9,0) 60%,#0C0B09 100%)"></div>' +
+      '</div>');
+    const videoSnippet = `
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var loaded = false;
+  // Fetch and play: runs once, on the first scroll (or if the banner is already near the screen).
+  function load() {
+    if (loaded || reduce) return; // reduced motion: never fetch, the poster frame stays
+    loaded = true;
+    window.removeEventListener('scroll', load);
+    document.querySelectorAll('video[data-mx-autoplay]').forEach(function (v) {
+      v.muted = true; v.defaultMuted = true; v.playsInline = true; v.loop = true;
+      if (v.dataset.src && !v.getAttribute('src')) { v.src = v.dataset.src; v.preload = 'auto'; }
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    });
+  }
+  function init() {
+    if (loaded || reduce) return;
+    var v = document.querySelector('video[data-mx-autoplay]');
+    if (!v) return;
+    // Opened already scrolled down (e.g. a #link or reload), or the banner is visible without scrolling: start right away.
+    if (window.scrollY > 0 || v.getBoundingClientRect().top < window.innerHeight) load();
+  }
+  window.addEventListener('scroll', load, { passive: true });
+  if (document.readyState === 'complete') init(); else window.addEventListener('load', init);
+  setTimeout(init, 600);
+})();
+<\/script>
+`;
+    template = template.replace(/<\/body>/i, videoSnippet + '</body>');
     const imagePaths = {
       'f84406e5-a939-4914-abef-6f3ab19f03ca': 'images/retreat-bedroom-1.png',
       '90d69739-4098-4cd8-a649-19449ccc1ef0': 'images/retreat-bedroom-2.png',
