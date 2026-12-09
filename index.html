@@ -284,6 +284,134 @@ document.addEventListener('DOMContentLoaded', async function() {
 <\/script>
 `;
     template = template.replace(/<\/body>/i, applyFab + '</body>');
+
+    // ── Testimonial strips interspersed between sections ──
+    // Replaces the single long "In their words" section with five compact strips of 3 quotes each,
+    // mixing Simone and Carley. Desktop: 3 cards in a row. Phones: swipeable row with dots.
+    const COACH = {
+      simone: { name: 'Simone', img: 'images/web/Simone.jpg' },
+      carley: { name: 'Carley', img: 'images/Carley.jpeg' },
+    };
+    const Q = {
+      shirley: ['simone', "Co-leading can be deeply rewarding, but it helps to have someone outside the organization who understands partnership without being caught up in it. Coaching with Simone has given us a neutral space to reflect on how we work together and keep growing while staying true to our individual strengths.", 'Shirley, Co-CEO'],
+      steve:   ['simone', "What I value about coaching with Simone is the room to talk things through out loud, not just work through a framework. As we have grown into co-leadership, that space has helped us reflect on our partnership and the decisions in front of us.", 'Steve, Co-CEO'],
+      kylie:   ['simone', "We were navigating a leadership change without clear decision boundaries. Simone helped us prepare for difficult conversations and find language that was both direct and constructive.", 'Kylie, Co-Lead'],
+      eric:    ['simone', "I came in feeling pressure to respond to everything at once. Simone helped us step back, work through decisions together, and distinguish what was urgent from what could wait. That gave me a steadier way to lead.", 'Eric, Co-Lead'],
+      jeremy:  ['simone', "I was carrying a lot of responsibility while trying to help a new leadership arrangement take shape. Simone made space for the tensions we needed to address and offered practical ways to move conversations toward decisions.", 'Jeremy, Co-Lead'],
+      jess:    ['simone', "I was struggling to hold a boundary in a long-standing working relationship without making every conversation a confrontation. Simone listened carefully and helped me find words that felt clear without shutting the other person down. I left with a different way to approach those conversations.", 'Jess, Co-founder'],
+      david:   ['simone', "Simone helped me hone in on my priorities and helped my team flow through a process that was natural and energizing. I have since referred Simone to other clients who were happy working with her. Simone is professional, caring, empathic, intuitive, skilled, and easy to relate to. I would hire her again in an instant.", 'David, Director'],
+      alain:   ['simone', "From our first contacts, I felt that Simone and her colleague were the people with whom I could team up and dare something new. So we did. In record time, we embarked on a human-centered design journey. The results were amazing and the effect on the team very positive. The motivation and cohesion of the group increased as colleagues felt genuinely involved in the decision-making process.", 'Alain, CEO'],
+      richard: ['carley', "Carley was our lead facilitator during our company’s off-site, her energy, creativity and personal touch was super inspiring for the team. The joint preparation helped a lot to make sure we had a well balanced agenda that reflected team building, personal development but also created a lot of fun. Carley has a friendly style that encourages people to be engaged and give their best. Work and play go together and we hope to see Carley back at our next events with the ambition to create a world class team for our tech company.", 'Richard Pieters, CEO of Triplebar'],
+      leah:    ['carley', "Carley is hands down my favorite collaborator! And I’ve worked with MANY.", 'Leah Diamond, co-facilitator of 5+ workshops with Carley'],
+      suzanne: ['carley', "After attending Enliven Breathwork [guided by Carley], I felt incredibly grounded, clear, and emotionally regulated. Right after the session, I had to have a difficult conversation I’d been anxious about, unsure if I could express myself honestly. Thanks to the practice, I entered that conversation centered and open, which led to honest sharing and a much-needed resolution.", 'Suzanne Tan'],
+      jsands:  ['carley', "Carley’s work with our team sometimes felt unconventional, but it allowed team members at all levels to explore our own needs and patterns both personally and within the larger group dynamics. <br><br>Critical to her approach was the way she created room for us to exercise agency throughout the process, which created space for more meaningful and longstanding change. Through this process, we were able to explore the intersection of our personal and group values, establish helpful new patterns, and evolve into a better version of ourselves. <br><br>Her work challenged each of us to really think differently about how we come together in the workplace. As a senior leader tasked with transitioning a legacy organization, working with Carley was genuinely transformative.", 'Jess Sands, non-profit leadership'],
+      jack:    ['carley', "[Working] with Carley was deeply transformational for me as an entrepreneur. Having worked with many different mentors, teachers and facilitators over the last decade Carley stood out for her ability to create a genuine inner shift…", 'Jack Childs, Founder, Hockey Mentors CIC'],
+      nonprofit: ['carley', "You may not realize it, but today was the biggest gift you (Carley) have given me yet! It is the greatest emotional release that I have ever had… I feel like I finally have my own permission to become what I will become.", 'Co-founder of a nonprofit'],
+      pf:      ['carley', "What stood out most was how Carley walked beside me, not ahead of me, leaving space for me to come into my own knowing. She held such attuned presence, allowing me to uncover truths I didn’t even have words for before.", 'Dr. P.F., Clinical Psychologist'],
+    };
+    const card = (key) => {
+      const [coach, text, by] = Q[key]; const c = COACH[coach];
+      return '<figure class="mxv-card">' +
+        '<div class="mxv-mark" aria-hidden="true">“</div>' +
+        '<blockquote class="mxv-q">' + text + '</blockquote>' +
+        '<button type="button" class="mxv-more" hidden>Read more</button>' +
+        '<figcaption class="mxv-by"><img src="' + c.img + '" alt="" loading="lazy">' +
+          '<span><span class="mxv-name">' + by + '</span><span class="mxv-with">with ' + c.name + '</span></span>' +
+        '</figcaption></figure>';
+    };
+    const strip = (keys) =>
+      '<section class="mxv" aria-label="Testimonials"><div class="mxv-in">' +
+        '<div class="mxv-head">In their words</div>' +
+        '<div class="mxv-track">' + keys.map(card).join('') + '</div>' +
+        '<div class="mxv-dots" aria-hidden="true">' + keys.map((_, i) => '<span' + (i ? '' : ' class="on"') + '></span>').join('') + '</div>' +
+      '</div></section>';
+    {
+      const starts = [...template.matchAll(/<section[\s>]/g)].map(m => m.index);
+      if (starts.length !== 11) throw new Error('Testimonials: expected 11 sections, found ' + starts.length);
+      const bigWords = starts[6], bigWordsEnd = template.indexOf('</section>', bigWords) + '</section>'.length;
+      if (!template.slice(bigWords, bigWordsEnd).includes('In their <em')) throw new Error('Testimonials: "In their words" section not where expected');
+      // Apply from the bottom up so earlier positions stay valid.
+      const at = (i, html) => { template = template.slice(0, i) + html + template.slice(i); };
+      at(starts[10], strip(['jess', 'nonprofit', 'alain']));                       // after Questions, before the closing section
+      at(starts[8], strip(['pf', 'david', 'jack']));                               // after the team, before investment
+      template = template.slice(0, bigWords) + strip(['eric', 'jsands', 'jeremy']) + template.slice(bigWordsEnd); // replaces the long section
+      at(starts[3], strip(['suzanne', 'kylie', 'leah']));                          // before "core infrastructure"
+      at(starts[1], strip(['shirley', 'richard', 'steve']));                       // after the opening quote + first Apply
+    }
+    const voicesStyle = `
+<style>
+  .mxv { padding: clamp(44px, 6vw, 72px) 0; overflow: hidden;
+    background: radial-gradient(120% 140% at 50% 0%, rgba(233,182,55,0.08), rgba(233,182,55,0) 60%), #16130E;
+    border-top: 1px solid rgba(233,182,55,0.22); border-bottom: 1px solid rgba(233,182,55,0.22); }
+  .mxv-in { max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 64px); display: flex; flex-direction: column; gap: clamp(18px, 2.2vw, 26px); }
+  .mxv-head { display: flex; align-items: center; gap: 14px; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #E9B637; }
+  .mxv-head::before { content: ""; width: 28px; height: 1px; background: #E9B637; }
+  .mxv-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); align-items: stretch; }
+  .mxv-card { margin: 0; display: flex; flex-direction: column; gap: 14px; padding: 26px 24px 22px;
+    border: 1px solid rgba(233,182,55,0.22); border-radius: 6px; background: rgba(12,11,9,0.55); }
+  .mxv-mark { font-family: 'Cormorant Garamond', serif; font-size: 64px; line-height: 0.75; height: 30px; color: #E9B637; opacity: 0.6; }
+  .mxv-q { margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400;
+    font-size: clamp(19px, 1.55vw, 21px); line-height: 1.45; color: #EDE8DD;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; overflow: hidden; flex: none; }
+  .mxv-card.open .mxv-q { display: block; -webkit-line-clamp: unset; }
+  .mxv-card:not(.open) .mxv-q br { display: none; }
+  .mxv-more { align-self: flex-start; background: none; border: 0; padding: 0 0 2px; cursor: pointer;
+    font: inherit; font-size: 13px; letter-spacing: 0.06em; color: #E9B637; border-bottom: 1px solid rgba(233,182,55,0.5); }
+  .mxv-more[hidden] { display: none; }
+  .mxv-by { margin: auto 0 0; padding-top: 16px; border-top: 1px solid rgba(243,239,230,0.08); display: flex; align-items: center; gap: 12px; }
+  .mxv-by img { width: 34px; height: 34px; flex: none; border-radius: 50%; object-fit: cover; border: 1px solid rgba(233,182,55,0.45); }
+  .mxv-by > span { display: flex; flex-direction: column; gap: 2px; }
+  .mxv-name { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #E9B637; line-height: 1.45; }
+  .mxv-with { font-size: 13px; color: #A9A397; line-height: 1.4; }
+  .mxv-dots { display: none; }
+  @media (max-width: 760px) {
+    .mxv-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px;
+      margin: 0 calc(-1 * clamp(20px, 5vw, 64px)); padding: 2px clamp(20px, 5vw, 64px); scroll-padding: 0 clamp(20px, 5vw, 64px);
+      scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .mxv-track::-webkit-scrollbar { display: none; }
+    .mxv-card { flex: 0 0 86%; scroll-snap-align: start; }
+    .mxv-q { -webkit-line-clamp: 6; }
+    .mxv-dots { display: flex; justify-content: center; gap: 8px; }
+    .mxv-dots span { width: 6px; height: 6px; border-radius: 3px; background: rgba(233,182,55,0.3); transition: width .25s, background .25s; }
+    .mxv-dots span.on { width: 18px; background: #E9B637; }
+  }
+</style>
+<script>
+(function () {
+  function init() {
+    document.querySelectorAll('.mxv').forEach(function (s) {
+      if (s.dataset.mxv) return; s.dataset.mxv = '1';
+      s.querySelectorAll('.mxv-card').forEach(function (c) {
+        var b = c.querySelector('.mxv-more');
+        b.addEventListener('click', function () { var o = c.classList.toggle('open'); b.textContent = o ? 'Show less' : 'Read more'; });
+      });
+      // Dots follow the swipe position on phones.
+      var track = s.querySelector('.mxv-track'), dots = s.querySelectorAll('.mxv-dots span');
+      track.addEventListener('scroll', function () {
+        var cards = track.children, best = 0, bestD = Infinity, left = track.getBoundingClientRect().left;
+        for (var i = 0; i < cards.length; i++) { var d = Math.abs(cards[i].getBoundingClientRect().left - left - 20); if (d < bestD) { bestD = d; best = i; } }
+        dots.forEach(function (d, i) { d.classList.toggle('on', i === best); });
+      }, { passive: true });
+    });
+  }
+  // "Read more" only on quotes that are actually cut off. Re-checked once fonts load and on resize,
+  // because the clamp depends on the final font and width.
+  function checkClamp() {
+    document.querySelectorAll('.mxv-card').forEach(function (c) {
+      if (c.classList.contains('open')) return;
+      var q = c.querySelector('.mxv-q'), b = c.querySelector('.mxv-more');
+      b.hidden = !(q.scrollHeight > q.clientHeight + 2);
+    });
+  }
+  function boot() { init(); checkClamp(); }
+  if (document.readyState === 'complete') boot(); else window.addEventListener('load', boot);
+  setTimeout(boot, 700);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(checkClamp, 50); });
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(checkClamp, 150); });
+})();
+<\/script>
+`;
+    template = template.replace(/<\/body>/i, voicesStyle + '</body>');
     const imagePaths = {
       'f84406e5-a939-4914-abef-6f3ab19f03ca': 'images/web/retreat-bedroom-1.jpg',
       '90d69739-4098-4cd8-a649-19449ccc1ef0': 'images/web/retreat-bedroom-2.jpg',
