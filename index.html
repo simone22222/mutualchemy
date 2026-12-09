@@ -187,14 +187,95 @@ document.addEventListener('DOMContentLoaded', async function() {
 <\/script>
 `;
     template = template.replace(/<\/body>/i, videoSnippet + '</body>');
+
+    // Retreat photo grid: replace the flat 3-photo collage screenshot with three real tiles.
+    // Chairs (top-left) and sauna (bottom-left) stacked, cold plunge tall on the right; labels are live text.
+    // On phones the block spans the full width and 3 rows so the photos stay a usable size.
+    const trioCell = /<div style="grid-column:span 2;grid-row:span 2;overflow:hidden;border-radius:4px"><img src="d96b287a-9017-4d84-83a5-3fd62508e485"[^>]*><\/div>/;
+    if (!trioCell.test(template)) throw new Error('3-photo collage cell not found');
+    const trioTile = (src, alt, pos, area, label) =>
+      '<div style="grid-area:' + area + ';position:relative;overflow:hidden;border-radius:4px">' +
+        '<img src="' + src + '" alt="' + alt + '" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:' + pos + ';display:block">' +
+        (label ? '<span style="position:absolute;left:clamp(10px,1.4vw,18px);bottom:clamp(8px,1.2vw,14px);font-size:clamp(13px,1.3vw,18px);font-weight:300;letter-spacing:0.02em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,0.65)">' + label + '</span>' : '') +
+      '</div>';
+    template = template.replace(trioCell,
+      '<div class="mx-trio" style="grid-column:span 2;grid-row:span 2;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:clamp(6px,1vw,12px)">' +
+        trioTile('images/web/two-chairs-new-pov.jpg', 'Two lounge chairs facing a sunlit hillside', 'center 62%', '1 / 1 / 2 / 2', '') +
+        trioTile('images/web/retreat-lodge.jpg', 'Barrel sauna on a deck below the lodge', '30% center', '2 / 1 / 3 / 2', 'Sauna') +
+        trioTile('images/web/retreat-ice-plunge.jpg', 'Outdoor cold plunge tub with floating flowers', '40% center', '1 / 2 / 3 / 3', 'Cold Plunge') +
+      '</div>');
+    // Bedroom row: just the three bedrooms (the sauna/lodge shot moved into the block above).
+    // 3 across on desktop; on phones the first spans the full width with the other two side by side below.
+    const lodgeCell = /\s*<div style="overflow:hidden;border-radius:4px"><img src="c35a9aee-238d-4aef-a030-6d68afbd2b19"[^>]*><\/div>/;
+    if (!lodgeCell.test(template)) throw new Error('Lodge tile in bedroom row not found');
+    template = template.replace(lodgeCell, '');
+    const roomsGrid = '<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,26vw,360px);';
+    if (!template.includes(roomsGrid)) throw new Error('Bedroom photo row not found');
+    template = template.replace(roomsGrid, '<div class="mx-rooms" ' + roomsGrid.slice(5).replace('repeat(4,', 'repeat(3,'));
+    const trioStyle = `
+<style>
+  @media (max-width: 640px) {
+    .mx-trio { grid-column: 1 / -1 !important; grid-row: span 3 !important; }
+    .mx-rooms { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-auto-rows: 200px !important; }
+    .mx-rooms > :first-child { grid-column: 1 / -1; }
+  }
+</style>
+`;
+    template = template.replace(/<\/body>/i, trioStyle + '</body>');
+
+    // Phones: Apply moves out of the crowded top bar into a floating button at the bottom of the screen.
+    // The button hides while one of the page's own Apply buttons is on screen, so two never show at once.
+    const applyFab = `
+<a class="mx-fab" href="https://tally.so/r/6D2gdA" aria-label="Apply now">Apply now</a>
+<style>
+  .mx-fab { display: none; }
+  @media (max-width: 640px) {
+    nav a[href*="tally.so"] { display: none !important; }
+    nav { gap: 12px !important; }
+    nav > a:first-child { font-size: 22px !important; white-space: nowrap; }
+    nav > div { gap: 14px !important; font-size: 13px !important; letter-spacing: 0.03em !important; }
+    nav > div a { white-space: nowrap; }
+    .mx-fab {
+      display: block; position: fixed; z-index: 60; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      transform: translate(0, 0); padding: 11px 22px; border-radius: 999px;
+      background: #E9B637; color: #0C0B09; font-family: 'Jost', sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0.05em;
+      text-decoration: none; white-space: nowrap; box-shadow: 0 8px 28px rgba(0,0,0,0.5);
+      transition: opacity .3s ease, transform .3s ease;
+    }
+    .mx-fab.mx-hide { opacity: 0; transform: translate(0, 24px); pointer-events: none; }
+    body { padding-bottom: 72px; }
+  }
+</style>
+<script>
+(function () {
+  var fab = document.querySelector('.mx-fab');
+  if (!fab || !('IntersectionObserver' in window)) return;
+  fab.classList.add('mx-hide');
+  var onScreen = new Set();
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) onScreen.add(e.target); else onScreen.delete(e.target); });
+    fab.classList.toggle('mx-hide', onScreen.size > 0);
+  });
+  function watch() {
+    document.querySelectorAll('a[href*="tally.so"]').forEach(function (a) {
+      if (a === fab || a.closest('nav') || a.dataset.mxWatched) return;
+      a.dataset.mxWatched = '1'; io.observe(a);
+    });
+  }
+  if (document.readyState === 'complete') watch(); else window.addEventListener('load', watch);
+  setTimeout(watch, 600);
+})();
+<\/script>
+`;
+    template = template.replace(/<\/body>/i, applyFab + '</body>');
     const imagePaths = {
-      'f84406e5-a939-4914-abef-6f3ab19f03ca': 'images/retreat-bedroom-1.png',
-      '90d69739-4098-4cd8-a649-19449ccc1ef0': 'images/retreat-bedroom-2.png',
-      '15816a2e-b602-4d61-8fb0-d69bfc7f456a': 'images/retreat-living-room.png',
-      '0954dad4-047f-4486-b21d-b66857ccfb97': 'images/retreat-bedroom-3.png',
-      'c35a9aee-238d-4aef-a030-6d68afbd2b19': 'images/retreat-lodge.png',
+      'f84406e5-a939-4914-abef-6f3ab19f03ca': 'images/web/retreat-bedroom-1.jpg',
+      '90d69739-4098-4cd8-a649-19449ccc1ef0': 'images/web/retreat-bedroom-2.jpg',
+      '15816a2e-b602-4d61-8fb0-d69bfc7f456a': 'images/web/retreat-living-room.jpg',
+      '0954dad4-047f-4486-b21d-b66857ccfb97': 'images/web/retreat-bedroom-3.jpg',
+      'c35a9aee-238d-4aef-a030-6d68afbd2b19': 'images/web/retreat-lodge.jpg',
       'f1a98f5f-9fa9-4e51-b9f2-ffd8f0957a6d': 'images/cofounders-by-fire.png',
-      '04be112b-fa09-4a94-86b0-bfe34ca3aee5': 'images/retreat-food-prep.png',
+      '04be112b-fa09-4a94-86b0-bfe34ca3aee5': 'images/web/retreat-food-prep.jpg',
       'd96b287a-9017-4d84-83a5-3fd62508e485': 'images/retreat-sauna-cold-plunge.png',
       '16ec6ef9-e077-4d0a-a542-3c5b960c3810': 'images/retreat-forest-banner.png',
     };
