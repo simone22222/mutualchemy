@@ -79,6 +79,21 @@ document.addEventListener('DOMContentLoaded', async function() {
     const shawnPhoto = /(<div sc-camel-on-mouse-enter="\{\{ hover\.shawn \}\}"[\s\S]*?<span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0\.1em;color:#7E786C">)photo(<\/span><\/div>)/;
     if (!shawnPhoto.test(template)) throw new Error('Shawn image placeholder not found');
     template = template.replace(shawnPhoto, '$1<img src="images/Shawn.jpg" alt="Shawn Tuttle" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block">$2');
+    const davePhoto = /(<div sc-camel-on-mouse-enter="\{\{ hover\.dave \}\}"[\s\S]*?<span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0\.1em;color:#7E786C">)photo(<\/span><\/div>)/;
+    if (!davePhoto.test(template)) throw new Error('Dave image placeholder not found');
+    template = template.replace(davePhoto, '$1<img src="images/web/Dave.jpg" alt="Dave Klaus" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block">$2');
+    const simonePhoto = /(<div sc-camel-on-mouse-enter="\{\{ hover\.simone \}\}"[\s\S]*?<span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0\.1em;color:#7E786C">)photo(<\/span><\/div>)/;
+    if (!simonePhoto.test(template)) throw new Error('Simone image placeholder not found');
+    template = template.replace(simonePhoto, '$1<img src="images/web/Simone.jpg" alt="Simone Torrey" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block">$2');
+
+    // Team constellation: tag the container so phones can give it more height (labels wrap to more lines there).
+    const teamBox = '<div sc-camel-on-mouse-leave="{{ clearHover }}" style="position:relative;max-width:1000px;width:100%;margin:0 auto;height:clamp(460px,58vw,600px)">';
+    if (!template.includes(teamBox)) throw new Error('Team constellation container not found');
+    template = template.replace(teamBox, teamBox.replace('<div ', '<div class="mx-team" '));
+
+    // Carley's title (label under her photo and in her bio panel).
+    if (!template.includes('Creator of the Enliven Approach')) throw new Error("Carley's title not found");
+    template = template.split('Creator of the Enliven Approach').join('Team Building Facilitator · Transformational Coach');
 
     // Scroll reveal (ported from index-v1): blocks fade up as they enter the viewport.
     // Fail-open: only elements carrying .mx-reveal without .mx-in are hidden.
@@ -218,6 +233,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     .mx-trio { grid-column: 1 / -1 !important; grid-row: span 3 !important; }
     .mx-rooms { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-auto-rows: 200px !important; }
     .mx-rooms > :first-child { grid-column: 1 / -1; }
+    .mx-team { height: 640px !important; }
   }
 </style>
 `;
