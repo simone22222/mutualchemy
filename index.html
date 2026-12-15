@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     template = template.replace(carleyPhoto, '$1<img src="images/Carley.jpeg" alt="Dr. Carley Corrado" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block">$2');
     const janinePhoto = /(<div sc-camel-on-mouse-enter="\{\{ hover\.janine \}\}"[\s\S]*?<span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0\.1em;color:#7E786C">)photo(<\/span><\/div>)/;
     if (!janinePhoto.test(template)) throw new Error('Janine image placeholder not found');
-    template = template.replace(janinePhoto, '$1<img src="images/J9theAngel.jpeg" alt="Janine Cook, j9 the Angel" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block">$2');
+    template = template.replace(janinePhoto, '$1<img src="images/web/j9.jpg" alt="Janine Cook, j9 the Angel" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block">$2');
     const shawnPhoto = /(<div sc-camel-on-mouse-enter="\{\{ hover\.shawn \}\}"[\s\S]*?<span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0\.1em;color:#7E786C">)photo(<\/span><\/div>)/;
     if (!shawnPhoto.test(template)) throw new Error('Shawn image placeholder not found');
     template = template.replace(shawnPhoto, '$1<img src="images/Shawn.jpg" alt="Shawn Tuttle" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block">$2');
@@ -286,11 +286,12 @@ document.addEventListener('DOMContentLoaded', async function() {
     template = template.replace(/<\/body>/i, applyFab + '</body>');
 
     // ── Testimonial strips interspersed between sections ──
-    // Replaces the single long "In their words" section with five compact strips of 3 quotes each,
-    // mixing Simone and Carley. Desktop: 3 cards in a row. Phones: swipeable row with dots.
+    // Replaces the single long "In their words" section with five compact strips of 4–5 quotes each,
+    // mixing Simone, Carley and Janine. Desktop: 3 cards visible with ‹ › arrows. Phones: swipe, one card at a time.
     const COACH = {
       simone: { name: 'Simone', img: 'images/web/Simone.jpg' },
       carley: { name: 'Carley', img: 'images/Carley.jpeg' },
+      janine: { name: 'Janine', img: 'images/web/j9.jpg' },
     };
     const Q = {
       shirley: ['simone', "Co-leading can be deeply rewarding, but it helps to have someone outside the organization who understands partnership without being caught up in it. Coaching with Simone has given us a neutral space to reflect on how we work together and keep growing while staying true to our individual strengths.", 'Shirley, Co-CEO'],
@@ -308,6 +309,13 @@ document.addEventListener('DOMContentLoaded', async function() {
       jack:    ['carley', "[Working] with Carley was deeply transformational for me as an entrepreneur. Having worked with many different mentors, teachers and facilitators over the last decade Carley stood out for her ability to create a genuine inner shift…", 'Jack Childs, Founder, Hockey Mentors CIC'],
       nonprofit: ['carley', "You may not realize it, but today was the biggest gift you (Carley) have given me yet! It is the greatest emotional release that I have ever had… I feel like I finally have my own permission to become what I will become.", 'Co-founder of a nonprofit'],
       pf:      ['carley', "What stood out most was how Carley walked beside me, not ahead of me, leaving space for me to come into my own knowing. She held such attuned presence, allowing me to uncover truths I didn’t even have words for before.", 'Dr. P.F., Clinical Psychologist'],
+      kim:       ['janine', "Thanks so much for your vocal offering today, I felt great and afterward I did yoga for an hour, I haven’t done that in months!", 'Kim Q.'],
+      louise:    ['janine', "That was really lovely and I feel very grounded and blissed out right now! I especially enjoyed the tonal chanting/humming. I wasn’t sure what to expect but I really went on a journey and was fully zoned out and enjoying the moment.", 'Louise V.'],
+      lindsey:   ['janine', "You have a gift! It was blissful.", 'Lindsey L.'],
+      katherine: ['janine', "I’ve never felt so relaxed as I did with Janine. She creates a nurturing, restorative experience from start to finish.", 'Katherine D.'],
+      connie:    ['janine', "It’s almost impossible for me to feel relaxed and let go, but today I was transported to another dimension. It was transcendental!", 'Connie W.'],
+      dani:      ['janine', "Janine holds ancient vocal codes, and they absolutely create and transform sacred space.", 'Dani F.'],
+      st:        ['janine', "I just wanted to say thank you so much for the powerful treatment yesterday. I feel so much lighter today! I can’t thank you enough, you powerful priestess!", 'S.T.'],
     };
     const card = (key) => {
       const [coach, text, by] = Q[key]; const c = COACH[coach];
@@ -321,9 +329,11 @@ document.addEventListener('DOMContentLoaded', async function() {
     };
     const strip = (keys) =>
       '<section class="mxv" aria-label="Testimonials"><div class="mxv-in">' +
-        '<div class="mxv-head">In their words</div>' +
+        '<div class="mxv-top"><div class="mxv-head">In their words</div>' +
+          '<div class="mxv-nav"><button type="button" class="mxv-prev" aria-label="Previous testimonials">‹</button>' +
+          '<button type="button" class="mxv-next" aria-label="More testimonials">›</button></div></div>' +
         '<div class="mxv-track">' + keys.map(card).join('') + '</div>' +
-        '<div class="mxv-dots" aria-hidden="true">' + keys.map((_, i) => '<span' + (i ? '' : ' class="on"') + '></span>').join('') + '</div>' +
+        '<div class="mxv-dots" aria-hidden="true"></div>' +
       '</div></section>';
     {
       const starts = [...template.matchAll(/<section[\s>]/g)].map(m => m.index);
@@ -332,11 +342,11 @@ document.addEventListener('DOMContentLoaded', async function() {
       if (!template.slice(bigWords, bigWordsEnd).includes('In their <em')) throw new Error('Testimonials: "In their words" section not where expected');
       // Apply from the bottom up so earlier positions stay valid.
       const at = (i, html) => { template = template.slice(0, i) + html + template.slice(i); };
-      at(starts[10], strip(['jess', 'nonprofit', 'alain']));                       // after Questions, before the closing section
-      at(starts[8], strip(['pf', 'david', 'jack']));                               // after the team, before investment
-      template = template.slice(0, bigWords) + strip(['eric', 'jsands', 'jeremy']) + template.slice(bigWordsEnd); // replaces the long section
-      at(starts[3], strip(['suzanne', 'kylie', 'leah']));                          // before "core infrastructure"
-      at(starts[1], strip(['shirley', 'richard', 'steve']));                       // after the opening quote + first Apply
+      at(starts[10], strip(['jess', 'st', 'nonprofit', 'alain']));                           // after Questions, before the closing section
+      at(starts[8], strip(['pf', 'connie', 'david', 'dani', 'jack']));                       // after the team, before investment
+      template = template.slice(0, bigWords) + strip(['eric', 'katherine', 'jsands', 'jeremy']) + template.slice(bigWordsEnd); // replaces the long section
+      at(starts[3], strip(['suzanne', 'louise', 'kylie', 'lindsey', 'leah']));              // before "core infrastructure"
+      at(starts[1], strip(['shirley', 'kim', 'richard', 'steve']));                         // after the opening quote + first Apply
     }
     const voicesStyle = `
 <style>
@@ -346,7 +356,20 @@ document.addEventListener('DOMContentLoaded', async function() {
   .mxv-in { max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 64px); display: flex; flex-direction: column; gap: clamp(18px, 2.2vw, 26px); }
   .mxv-head { display: flex; align-items: center; gap: 14px; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #E9B637; }
   .mxv-head::before { content: ""; width: 28px; height: 1px; background: #E9B637; }
-  .mxv-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); align-items: stretch; }
+  .mxv-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .mxv-nav { display: flex; gap: 8px; }
+  .mxv-nav[hidden] { display: none; }
+  .mxv-nav button { width: 38px; height: 38px; border-radius: 50%; cursor: pointer; padding: 0 0 3px;
+    background: transparent; border: 1px solid rgba(233,182,55,0.45); color: #E9B637;
+    font-family: 'Cormorant Garamond', serif; font-size: 26px; line-height: 1; transition: background .2s, opacity .2s; }
+  .mxv-nav button:hover:not(:disabled) { background: rgba(233,182,55,0.12); }
+  .mxv-nav button:disabled { opacity: 0.3; cursor: default; }
+  /* Desktop: 3 cards visible, the rest scroll sideways (arrows, trackpad or drag). */
+  .mxv-track { --gap: 24px; position: relative; display: grid; grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 2 * var(--gap)) / 3); gap: var(--gap); align-items: stretch;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+  .mxv-track::-webkit-scrollbar { display: none; }
+  .mxv-track > .mxv-card { scroll-snap-align: start; }
   .mxv-card { margin: 0; display: flex; flex-direction: column; gap: 14px; padding: 26px 24px 22px;
     border: 1px solid rgba(233,182,55,0.22); border-radius: 6px; background: rgba(12,11,9,0.55); }
   .mxv-mark { font-family: 'Cormorant Garamond', serif; font-size: 64px; line-height: 0.75; height: 30px; color: #E9B637; opacity: 0.6; }
@@ -363,17 +386,16 @@ document.addEventListener('DOMContentLoaded', async function() {
   .mxv-by > span { display: flex; flex-direction: column; gap: 2px; }
   .mxv-name { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #E9B637; line-height: 1.45; }
   .mxv-with { font-size: 13px; color: #A9A397; line-height: 1.4; }
-  .mxv-dots { display: none; }
+  .mxv-dots { display: flex; justify-content: center; gap: 8px; min-height: 6px; }
+  .mxv-dots span { width: 6px; height: 6px; border-radius: 3px; background: rgba(233,182,55,0.3); transition: width .25s, background .25s; }
+  .mxv-dots span.on { width: 18px; background: #E9B637; }
   @media (max-width: 760px) {
-    .mxv-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px;
+    /* Phones: one card at a time with the next peeking in; swipe instead of arrows. */
+    .mxv-track { --gap: 12px; grid-auto-columns: 86%;
       margin: 0 calc(-1 * clamp(20px, 5vw, 64px)); padding: 2px clamp(20px, 5vw, 64px); scroll-padding: 0 clamp(20px, 5vw, 64px);
-      scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-    .mxv-track::-webkit-scrollbar { display: none; }
-    .mxv-card { flex: 0 0 86%; scroll-snap-align: start; }
+      -webkit-overflow-scrolling: touch; }
+    .mxv-nav { display: none !important; }
     .mxv-q { -webkit-line-clamp: 6; }
-    .mxv-dots { display: flex; justify-content: center; gap: 8px; }
-    .mxv-dots span { width: 6px; height: 6px; border-radius: 3px; background: rgba(233,182,55,0.3); transition: width .25s, background .25s; }
-    .mxv-dots span.on { width: 18px; background: #E9B637; }
   }
 </style>
 <script>
@@ -385,14 +407,30 @@ document.addEventListener('DOMContentLoaded', async function() {
         var b = c.querySelector('.mxv-more');
         b.addEventListener('click', function () { var o = c.classList.toggle('open'); b.textContent = o ? 'Show less' : 'Read more'; });
       });
-      // Dots follow the swipe position on phones.
-      var track = s.querySelector('.mxv-track'), dots = s.querySelectorAll('.mxv-dots span');
-      track.addEventListener('scroll', function () {
-        var cards = track.children, best = 0, bestD = Infinity, left = track.getBoundingClientRect().left;
-        for (var i = 0; i < cards.length; i++) { var d = Math.abs(cards[i].getBoundingClientRect().left - left - 20); if (d < bestD) { bestD = d; best = i; } }
-        dots.forEach(function (d, i) { d.classList.toggle('on', i === best); });
-      }, { passive: true });
+      var track = s.querySelector('.mxv-track');
+      s.querySelector('.mxv-prev').addEventListener('click', function () { track.scrollBy({ left: -step(track), behavior: 'smooth' }); });
+      s.querySelector('.mxv-next').addEventListener('click', function () { track.scrollBy({ left: step(track), behavior: 'smooth' }); });
+      track.addEventListener('scroll', function () { sync(s); }, { passive: true });
+      layout(s);
     });
+  }
+  // Distance from one card to the next.
+  function step(track) { var c = track.children; return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : track.clientWidth; }
+  // One dot per scroll position (cards that can sit first in view), rebuilt when the width changes.
+  function layout(s) {
+    var track = s.querySelector('.mxv-track'), n = track.children.length, st = step(track);
+    var perView = Math.max(1, Math.round((track.clientWidth + 1) / st));
+    var stops = Math.max(1, n - perView + 1), dots = s.querySelector('.mxv-dots');
+    if (dots.children.length !== stops) dots.innerHTML = stops > 1 ? new Array(stops + 1).join('<span></span>') : '';
+    s.querySelector('.mxv-nav').hidden = stops <= 1;
+    sync(s);
+  }
+  function sync(s) {
+    var track = s.querySelector('.mxv-track'), dots = s.querySelectorAll('.mxv-dots span');
+    var i = Math.round(track.scrollLeft / step(track));
+    dots.forEach(function (d, k) { d.classList.toggle('on', k === Math.min(i, dots.length - 1)); });
+    s.querySelector('.mxv-prev').disabled = track.scrollLeft <= 2;
+    s.querySelector('.mxv-next').disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
   }
   // "Read more" only on quotes that are actually cut off. Re-checked once fonts load and on resize,
   // because the clamp depends on the final font and width.
@@ -407,7 +445,9 @@ document.addEventListener('DOMContentLoaded', async function() {
   if (document.readyState === 'complete') boot(); else window.addEventListener('load', boot);
   setTimeout(boot, 700);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(checkClamp, 50); });
-  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(checkClamp, 150); });
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () {
+    checkClamp(); document.querySelectorAll('.mxv[data-mxv]').forEach(layout);
+  }, 150); });
 })();
 <\/script>
 `;
