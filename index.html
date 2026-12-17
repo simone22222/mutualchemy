@@ -1,806 +1,222 @@
-<!DOCTYPE html>
-<html lang="en"><head>
+<!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MutuAlchemy · The Co-Leadership Lab</title>
-<meta name="description" content="A co-leadership retreat for cofounders and co-leaders: where your partnership becomes the source of your power instead of the risk. Limited to 10 cofounders per cohort.">
-<link rel="canonical" href="https://mutualchemy.com/">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://mutualchemy.com/">
-<meta property="og:title" content="MutuAlchemy · The Co-Leadership Lab">
-<meta property="og:description" content="A co-leadership retreat for cofounders and co-leaders: where your partnership becomes the source of your power instead of the risk. Limited to 10 cofounders per cohort.">
-<meta property="og:image" content="https://mutualchemy.com/images/web/share.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<script>document.documentElement.classList.add('js')</script>
-<link rel="preload" href="fonts/jost-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/cormorant-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<style>/* cyrillic-ext */
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: italic;
-  font-weight: 300;
-  font-display: swap;
-  src: url("fonts/cormorant-garamond-italic-cyrillic-ext.woff2") format('woff2');
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-/* cyrillic */
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: italic;
-  font-weight: 300;
-  font-display: swap;
-  src: url("fonts/cormorant-garamond-italic-cyrillic.woff2") format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: italic;
-  font-weight: 300;
-  font-display: swap;
-  src: url("fonts/cormorant-garamond-italic-vietnamese.woff2") format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: italic;
-  font-weight: 300;
-  font-display: swap;
-  src: url("fonts/cormorant-garamond-italic-latin-ext.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: italic;
-  font-weight: 300;
-  font-display: swap;
-  src: url("fonts/cormorant-garamond-italic-latin.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* cyrillic-ext */
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url("fonts/cormorant-garamond-italic-cyrillic-ext.woff2") format('woff2');
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-/* cyrillic */
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url("fonts/cormorant-garamond-italic-cyrillic.woff2") format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url("fonts/cormorant-garamond-italic-vietnamese.woff2") format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url("fonts/cormorant-garamond-italic-latin-ext.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url("fonts/cormorant-garamond-italic-latin.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* cyrillic-ext */
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url("fonts/cormorant-garamond-normal-cyrillic-ext.woff2") format('woff2');
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-/* cyrillic */
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url("fonts/cormorant-garamond-normal-cyrillic.woff2") format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url("fonts/cormorant-garamond-normal-vietnamese.woff2") format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url("fonts/cormorant-garamond-normal-latin-ext.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url("fonts/cormorant-garamond-normal-latin.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* cyrillic-ext */
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("fonts/cormorant-garamond-normal-cyrillic-ext.woff2") format('woff2');
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-/* cyrillic */
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("fonts/cormorant-garamond-normal-cyrillic.woff2") format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("fonts/cormorant-garamond-normal-vietnamese.woff2") format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("fonts/cormorant-garamond-normal-latin-ext.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("fonts/cormorant-garamond-normal-latin.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* cyrillic-ext */
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("fonts/cormorant-garamond-normal-cyrillic-ext.woff2") format('woff2');
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-/* cyrillic */
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("fonts/cormorant-garamond-normal-cyrillic.woff2") format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("fonts/cormorant-garamond-normal-vietnamese.woff2") format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("fonts/cormorant-garamond-normal-latin-ext.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("fonts/cormorant-garamond-normal-latin.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* cyrillic-ext */
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("fonts/ibm-plex-mono-normal-cyrillic-ext.woff2") format('woff2');
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-/* cyrillic */
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("fonts/ibm-plex-mono-normal-cyrillic.woff2") format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-/* symbols2 */
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("fonts/ibm-plex-mono-normal-symbols2.woff2") format('woff2');
-  unicode-range: U+2000-2001, U+2004-2008, U+200A, U+23B8-23BD, U+2500-259F;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("fonts/ibm-plex-mono-normal-vietnamese.woff2") format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("fonts/ibm-plex-mono-normal-latin-ext.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("fonts/ibm-plex-mono-normal-latin.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* cyrillic */
-@font-face {
-  font-family: 'Jost';
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url("fonts/jost-normal-cyrillic.woff2") format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Jost';
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url("fonts/jost-normal-latin-ext.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Jost';
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url("fonts/jost-normal-latin.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* cyrillic */
-@font-face {
-  font-family: 'Jost';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("fonts/jost-normal-cyrillic.woff2") format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Jost';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("fonts/jost-normal-latin-ext.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Jost';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("fonts/jost-normal-latin.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* cyrillic */
-@font-face {
-  font-family: 'Jost';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("fonts/jost-normal-cyrillic.woff2") format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Jost';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("fonts/jost-normal-latin-ext.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Jost';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("fonts/jost-normal-latin.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-</style>
-<style>
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:#0C0B09;color:#F3EFE6;-webkit-font-smoothing:antialiased}
-a{color:#E9B637;text-decoration:none}
-a:hover{color:#F6D274}
-::selection{background:#E9B637;color:#0C0B09}
-@keyframes breathe{0%,100%{opacity:.35}50%{opacity:.75}}
-</style>
-
-
 </head>
 <body>
 
 
-<div style="background:#0C0B09;color:#F3EFE6;font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&amp;family=Space+Grotesk:wght@400..700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0E0B1F}
+a{color:inherit}
+details summary::-webkit-details-marker{display:none}
+details[open] .faq-icon{transform:rotate(45deg)}
+.sec{max-width:1280px;margin:0 auto;padding:clamp(64px,9vw,112px) clamp(20px,5.6vw,72px);box-sizing:border-box}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:15px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 18px}
+.h2{font-family:Fraunces,serif;font-weight:600;font-size:clamp(36px,5vw,56px);line-height:1.05;letter-spacing:-.02em;margin:0 0 clamp(28px,4vw,48px)}
+.h3{font-family:Fraunces,serif;font-weight:600;font-size:clamp(26px,3vw,36px);line-height:1.15;margin:10px 0 14px}
+.body{color:#B9B2C9;font-size:18px;line-height:1.65;margin:0}
+.lead{font-size:clamp(18px,2vw,22px);line-height:1.5;margin:0}
+.fine{font-family:'JetBrains Mono',monospace;font-size:14px;color:#B9B2C9;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(16px,2.4vw,28px)}
+.card{background:#17122E;border-radius:28px;overflow:hidden}
+.cta{display:inline-block;font-weight:700;font-size:18px;padding:18px 32px;border-radius:999px;text-decoration:none}
+.getyou{font-size:17px;line-height:1.6;margin:0}
+</style>
 
-<nav style="position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px clamp(20px,5vw,64px);background:rgba(12,11,9,0.82);backdrop-filter:blur(12px);border-bottom:1px solid rgba(243,239,230,0.08)">
-  <a href="#top" style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:500;color:#F3EFE6;letter-spacing:0.01em">Mutu<span style="color:#E9B637;font-style:italic">Alchemy</span></a>
-  <div style="display:flex;align-items:center;gap:clamp(16px,3vw,36px);font-size:14px;letter-spacing:0.06em">
-    <a href="#expect" style="color:#CFC9BD">The process</a>
-    <a href="#team" style="color:#CFC9BD">Team</a>
-    <a href="#apply" style="color:#CFC9BD">Investment</a>
-    <a href="https://tally.so/r/6D2gdA" style="background:#E9B637;color:#0C0B09;padding:10px 22px;border-radius:999px;font-weight:500" class="mx-btn">Apply</a>
+
+<div style="background:#0E0B1F;color:#F4EFE6;font-family:'Space Grotesk',sans-serif;font-size:18px;line-height:1.6;min-height:100%;overflow:hidden">
+
+<!-- NAV -->
+<nav class="sec" style="display:flex;justify-content:space-between;align-items:center;padding-top:24px;padding-bottom:24px;flex-wrap:wrap;gap:16px">
+  <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#F2C14E" stroke-width="1.5"></circle><polygon points="17,5 29,25 5,25" fill="none" stroke="#FF6B4A" stroke-width="1.8"></polygon><circle cx="17" cy="17" r="3" fill="#F2C14E"></circle></svg>
+    <span style="font-family:Fraunces,serif;font-style:italic;font-weight:600;font-size:26px">MutuAlchemy</span>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.12em;color:#B9B2C9;text-transform:uppercase">The Co-Leadership Lab</span>
   </div>
+  <a href="#apply" class="cta" style="font-size:16px;padding:12px 22px;background:#FF6B4A;color:#0E0B1F">Apply now</a>
 </nav>
 
-
-
-<header id="top" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(40px,6vw,96px);align-items:center;max-width:1280px;margin:0 auto;padding:clamp(120px,14vw,170px) clamp(20px,5vw,64px) clamp(80px,10vw,130px)">
-  <div style="display:flex;flex-direction:column;gap:36px">
-    <div style="font-size:12px;letter-spacing:0.24em;text-transform:uppercase;color:#E9B637;font-weight:400">MutuAlchemy · The Co-Leadership Lab</div>
-    <h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(46px,6.2vw,90px);line-height:1.02;letter-spacing:-0.015em;text-wrap:balance">Where your partnership becomes the <em style="color:#E9B637;font-style:italic">source of your power</em> instead of the risk.</h1>
-    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:28px">
-      <a href="https://tally.so/r/6D2gdA" style="background:#E9B637;color:#0C0B09;padding:18px 36px;border-radius:999px;font-size:15px;font-weight:500;letter-spacing:0.05em" class="mx-btn">Apply now</a>
-      <a href="https://cal.com/simonetorrey/15min" style="color:#F3EFE6;font-size:15px;letter-spacing:0.04em;border-bottom:1px solid rgba(233,182,55,0.6);padding-bottom:4px">Book a 15 min call</a>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A9A397;font-style:italic;line-height:1.6">
-      <span>Limited to 10 cofounders per cohort. All co-leaders attend.</span>
-      <span style="font-style:normal;letter-spacing:0.14em;text-transform:uppercase;font-size:12px;color:#CFC9BD">NEXT RETREAT: FEBRUARY 19–21 · BAY AREA</span>
-    </div>
+<!-- HERO -->
+<section class="sec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(40px,5vw,56px);align-items:center;padding-top:clamp(32px,5vw,56px)">
+  <div>
+    <h1 style="font-family:Fraunces,serif;font-weight:700;font-size:clamp(44px,7.2vw,84px);line-height:1;letter-spacing:-.025em;margin:0 0 28px">The Co-Leadership Lab</h1>
+    <p class="lead" style="color:#F4EFE6;max-width:560px;margin:0 0 30px">A high-touch co-leadership transformation container: immersive retreat + coaching for co-founders who are ready to turn tension into trust, clarity, and aligned action.</p>
+    <p class="fine" style="color:#3DDBC4;font-size:16px;margin:0 0 10px">Next Bay Area retreat: February 19–21, 2027</p>
+    <p class="body" style="margin:0 0 6px">Strict confidentiality. All co-leaders attend.</p>
+    <p class="body" style="margin:0 0 36px">Limited to 10 vetted co-founders per cohort.</p>
+    <a href="#apply" class="cta" style="font-size:19px;padding:20px 34px;background:#FF6B4A;color:#0E0B1F;box-shadow:0 0 0 6px rgba(255,107,74,0.18)">Apply now</a>
   </div>
-  <div style="position:relative;border-radius:240px 240px 6px 6px;overflow:hidden;aspect-ratio:4/5;max-height:720px">
-    <img src="images/cofounders-by-fire.png" alt="Cofounders in conversation by the fire at the retreat" style="width:100%;height:100%;object-fit:cover;display:block">
-    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,11,9,0) 55%,rgba(12,11,9,0.55) 100%)"></div>
+  <div style="position:relative">
+    <img src="images/web/cofounders-in-retreat.jpg" alt="Retreat guests relaxing together in a sunlit living room with wood ceilings and forest views" style="width:100%;aspect-ratio:4/5;object-fit:cover;object-position:42% 50%;border-radius:200px 200px 28px 28px;display:block">
+    <svg viewBox="0 0 300 300" aria-hidden="true" style="position:absolute;width:40%;left:-4%;bottom:-6%;background:#0E0B1F;border-radius:50%;padding:10px"><circle cx="150" cy="150" r="136" fill="none" stroke="#F2C14E" stroke-width="1.5" stroke-dasharray="4 8"></circle><path d="M150,150 C120,100 60,100 60,150 C60,200 120,200 150,150" fill="none" stroke="#FF6B4A" stroke-width="5" stroke-linecap="round"></path><path d="M150,150 C180,100 240,100 240,150 C240,200 180,200 150,150" fill="none" stroke="#3DDBC4" stroke-width="5" stroke-linecap="round"></path><polygon points="150,70 218,198 82,198" fill="none" stroke="#F2C14E" stroke-width="3.5" stroke-linejoin="round"></polygon></svg>
   </div>
-</header>
+</section>
 
-<section style="padding:clamp(80px,11vw,150px) clamp(20px,5vw,64px);border-top:1px solid rgba(243,239,230,0.08)">
-  <blockquote style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;font-size:clamp(30px,3.8vw,50px);line-height:1.2;text-wrap:balance">“The cofounding relationship can either strengthen or destroy both startup success and founders’ mental health.”</blockquote><div style="max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(48px,6vw,80px)">
-    <figure style="margin:0;display:flex;flex-direction:column;gap:24px;text-align:center">
-      
-      
-    <figcaption style="font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#E9B637">DR. MATTHEW JONES - THE COFOUNDER EFFECT</figcaption></figure>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(28px,5vw,64px);font-size:18px;line-height:1.75;color:#CFC9BD">
-      <p style="margin:0;padding-top:24px;border-top:1px solid rgba(233,182,55,0.5)">When it is clear, trusting, and resilient, decisions move faster, conflict becomes productive, and differences become strength.</p>
-      <p style="margin:0;padding-top:24px;border-top:1px solid rgba(243,239,230,0.18)">When it isn't, the cost appears everywhere: strategic misalignment, investor and employee doubt, and the hell of revisiting made decisions because they were taken from stress instead of clarity.</p>
-    </div>
-    <div style="display:flex;flex-direction:column;align-items:center;gap:36px;text-align:center;padding-top:clamp(24px,4vw,48px)">
-      <p style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(34px,4.6vw,62px);line-height:1.08;color:#E9B637;text-wrap:balance">What if you saw tensions as the sparks that power your growth?</p>
-      <a href="https://tally.so/r/6D2gdA" style="background:#E9B637;color:#0C0B09;padding:18px 36px;border-radius:999px;font-size:15px;font-weight:500;letter-spacing:0.05em" class="mx-btn">Apply now</a>
-      <span style="font-size:14px;color:#A9A397;font-style:italic">Retreats are limited to 10 cofounders per cohort. All co-leaders attend.</span>
-    </div>
+<!-- INTRO -->
+<section class="sec" style="padding-top:20px">
+  <div style="max-width:980px">
+    <h2 class="h2" style="margin-bottom:18px">Your partnership is not a side conversation.</h2>
+    <p style="font-family:Fraunces,serif;font-style:italic;font-size:clamp(22px,3vw,30px);line-height:1.3;color:#FF6B4A;margin:0 0 26px">It is the operating system your company runs on.</p>
+    <p class="body" style="font-size:19px">Most founder teams invest deeply in product, strategy, capital, hiring, and growth.<br>But the co-founder relationship?<br>That usually runs on default settings.</p>
   </div>
-</section><section class="mxv" aria-label="Testimonials"><div class="mxv-in"><div class="mxv-top"><div class="mxv-head">In their words</div><div class="mxv-nav"><button type="button" class="mxv-prev" aria-label="Previous testimonials">‹</button><button type="button" class="mxv-next" aria-label="More testimonials">›</button></div></div><div class="mxv-track"><figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">Co-leading can be deeply rewarding, but it helps to have someone outside the organization who understands partnership without being caught up in it. Coaching with Simone has given us a neutral space to reflect on how we work together and keep growing while staying true to our individual strengths.</blockquote><button type="button" class="mxv-more" hidden>Read more</button><figcaption class="mxv-by"><img src="images/web/Simone.jpg" alt="" loading="lazy"><span><span class="mxv-name">Shirley, Co-CEO</span><span class="mxv-with">with Simone</span></span></figcaption></figure><figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">Thanks so much for your vocal offering today, I felt great and afterward I did yoga for an hour, I haven’t done that in months!</blockquote><button type="button" class="mxv-more" hidden>Read more</button><figcaption class="mxv-by"><img src="images/web/j9.jpg" alt="" loading="lazy"><span><span class="mxv-name">Kim Q.</span><span class="mxv-with">with Janine</span></span></figcaption></figure><figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">Carley was our lead facilitator during our company’s off-site, her energy, creativity and personal touch was super inspiring for the team. The joint preparation helped a lot to make sure we had a well balanced agenda that reflected team building, personal development but also created a lot of fun. Carley has a friendly style that encourages people to be engaged and give their best. Work and play go together and we hope to see Carley back at our next events with the ambition to create a world class team for our tech company.</blockquote><button type="button" class="mxv-more" hidden>Read more</button><figcaption class="mxv-by"><img src="images/Carley.jpeg" alt="" loading="lazy"><span><span class="mxv-name">Richard Pieters, CEO of Triplebar</span><span class="mxv-with">with Carley</span></span></figcaption></figure><figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">What I value about coaching with Simone is the room to talk things through out loud, not just work through a framework. As we have grown into co-leadership, that space has helped us reflect on our partnership and the decisions in front of us.</blockquote><button type="button" class="mxv-more" hidden>Read more</button><figcaption class="mxv-by"><img src="images/web/Simone.jpg" alt="" loading="lazy"><span><span class="mxv-name">Steve, Co-CEO</span><span class="mxv-with">with Simone</span></span></figcaption></figure></div><div class="mxv-dots" aria-hidden="true"></div></div></section><section style="padding:clamp(80px,11vw,150px) clamp(20px,5vw,64px);background:#13110D">
-  <div style="max-width:1160px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(40px,6vw,96px)">
-    <div style="display:flex;flex-direction:column;gap:20px">
-      <div style="font-size:12px;letter-spacing:0.24em;text-transform:uppercase;color:#E9B637">Why this matters now</div>
-      <h2 style="margin: 0; font-family: 'Cormorant Garamond',serif; font-weight: 300; font-size: clamp(36px,4.4vw,60px); line-height: 1.05; text-wrap: balance; color: #E9B637">Your partnership is your core infrastructure.</h2>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:24px;font-size:18px;line-height:1.75;color:#CFC9BD">
-      <p style="margin:0">With AI it is becoming easier to build and execute quickly. What founders and leaders need to get increasingly better at is the work of choosing what matters most, discerning what to say yes to, and recovering from mistakes faster, together.</p>
-      <p style="margin:0">Co-leaders who can make wise decisions under pressure hold one of the most important skills of the coming era. Yet this relationship is mostly left on default settings, until conflict forces attention.</p>
-      <p style="margin:0;color:#F3EFE6;font-weight:400">Your partnership is your core infrastructure, invest it in like you would invest in your strategy or product design.</p>
+</section>
+
+<!-- LOOP -->
+<section class="sec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(40px,6vw,72px);align-items:center">
+  <div>
+    <div class="eyebrow" style="color:#FF6B4A">// the loop you already know</div>
+    <p class="lead" style="color:#B9B2C9">And yet this relationship is the core infrastructure.</p>
+  </div>
+  <div class="fine" style="background:#17122E;border-radius:22px;padding:clamp(20px,3vw,28px) clamp(20px,3vw,32px);border:1px solid rgba(244,239,230,0.1)">
+    <div style="font-size:14px;color:#B9B2C9;letter-spacing:.12em;margin-bottom:6px">SYSTEM LOG · PARTNERSHIP.v1</div>
+    <div style="padding:16px 0;border-top:1px solid rgba(244,239,230,0.1);display:flex;gap:14px"><span style="color:#FF6B4A;font-size:15px">ERR</span><span style="font-family:Fraunces,serif;font-size:clamp(19px,2.2vw,24px);line-height:1.3;color:#F4EFE6">The same decision keeps looping.</span></div>
+    <div style="padding:16px 0;border-top:1px solid rgba(244,239,230,0.1);display:flex;gap:14px"><span style="color:#FF6B4A;font-size:15px">ERR</span><span style="font-family:Fraunces,serif;font-size:clamp(19px,2.2vw,24px);line-height:1.3;color:#F4EFE6">Resentment starts leaking into meetings.</span></div>
+    <div style="padding:16px 0;border-top:1px solid rgba(244,239,230,0.1);display:flex;gap:14px"><span style="color:#FF6B4A;font-size:15px">ERR</span><span style="font-family:Fraunces,serif;font-size:clamp(19px,2.2vw,24px);line-height:1.3;color:#F4EFE6">One person feels unheard and the other feels blamed.</span></div>
+    <div style="padding:16px 0;border-top:1px solid rgba(244,239,230,0.1);display:flex;gap:14px"><span style="color:#FF6B4A;font-size:15px">ERR</span><span style="font-family:Fraunces,serif;font-size:clamp(19px,2.2vw,24px);line-height:1.3;color:#F4EFE6">Until conflict becomes the thing everyone is managing around, but no one is metabolizing.</span></div>
+  </div>
+</section>
+
+<!-- STAT -->
+<section style="padding:clamp(64px,8vw,90px) clamp(20px,5.6vw,72px);background:#17122E;box-sizing:border-box">
+  <div style="max-width:1136px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,4vw,56px);align-items:center">
+    <div style="font-family:Fraunces,serif;font-weight:700;font-size:clamp(120px,22vw,220px);line-height:.85;color:#F2C14E;letter-spacing:-.04em">65%</div>
+    <div>
+      <p style="font-family:Fraunces,serif;font-size:clamp(26px,3.2vw,36px);line-height:1.2;margin:0 0 18px">of high potential start-ups fail due to co-founder conflict.</p>
+      <p class="fine" style="margin:0 0 24px">Source: Noam Wasserman, The Founder’s Dilemmas</p>
+      <p class="body">And now, with AI making it easier than ever to build, execute, and move fast, the real differentiator is becoming more human, not less.</p>
     </div>
   </div>
 </section>
 
-<section style="padding:clamp(80px,11vw,150px) clamp(20px,5vw,64px)">
-  <div style="max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(40px,5vw,64px)">
-    <h2 style="margin:0;max-width:900px;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(36px,4.6vw,64px);line-height:1.05;text-wrap:balance">If you're reading this, the cost is already <em style="color:#E9B637">hurting your business.</em></h2>
-    <div style="display:flex;flex-direction:column;gap:0">
-      <div style="font-size:12px;letter-spacing:0.24em;text-transform:uppercase;color:#A9A397;padding-bottom:20px">Are you:</div>
-      <div style="display:grid;grid-template-columns:28px 1fr;gap:20px;align-items:baseline;padding:24px 0;border-top:1px solid rgba(243,239,230,0.12);font-size:clamp(18px,1.7vw,22px);line-height:1.5"><span style="color:#E9B637;font-family:'Cormorant Garamond',serif;font-size:22px">01</span><span>Scaling into more pressure, complexity, hiring, fundraising, or visibility?</span></div>
-      <div style="display:grid;grid-template-columns:28px 1fr;gap:20px;align-items:baseline;padding:24px 0;border-top:1px solid rgba(243,239,230,0.12);font-size:clamp(18px,1.7vw,22px);line-height:1.5"><span style="color:#E9B637;font-family:'Cormorant Garamond',serif;font-size:22px">02</span><span>Feeling friction, avoidance, misalignment, or repeated conversations that never resolve?</span></div>
-      <div style="display:grid;grid-template-columns:28px 1fr;gap:20px;align-items:baseline;padding:24px 0;border-top:1px solid rgba(243,239,230,0.12);font-size:clamp(18px,1.7vw,22px);line-height:1.5"><span style="color:#E9B637;font-family:'Cormorant Garamond',serif;font-size:22px">03</span><span>Navigating tensions around roles, equity, power, responsibility, or decision-making?</span></div>
-      <div style="display:grid;grid-template-columns:28px 1fr;gap:20px;align-items:baseline;padding:24px 0;border-top:1px solid rgba(243,239,230,0.12);font-size:clamp(18px,1.7vw,22px);line-height:1.5"><span style="color:#E9B637;font-family:'Cormorant Garamond',serif;font-size:22px">04</span><span>Working with a friend or family member and realizing that business is threatening your relationship?</span></div>
-      <div style="display:grid;grid-template-columns:28px 1fr;gap:20px;align-items:baseline;padding:24px 0;border-top:1px solid rgba(243,239,230,0.12);border-bottom:1px solid rgba(243,239,230,0.12);font-size:clamp(18px,1.7vw,22px);line-height:1.5"><span style="color:#E9B637;font-family:'Cormorant Garamond',serif;font-size:22px">05</span><span>Wondering whether the relationship needs a repair, redesign, or conscious completion?</span></div>
-    </div>
-    <p style="margin:0;max-width:760px;font-size:19px;line-height:1.7;color:#CFC9BD">This is for strong individual leaders who know the next level is not just about personal capacity.<br><strong style="color: rgb(243, 239, 230); font-weight: 500;">It is about the relationship between you.</strong></p>
+<!-- CAPABILITIES -->
+<section class="sec">
+  <div class="eyebrow" style="color:#3DDBC4">// the founders who thrive next</div>
+  <h2 class="h2" style="max-width:900px">They will be the ones who can…</h2>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))">
+    <div style="border:1px solid rgba(244,239,230,0.14);border-radius:20px;padding:26px"><div class="fine" style="color:#F2C14E">01</div><div style="font-size:21px;margin-top:14px;line-height:1.3">Choose what matters most</div></div>
+    <div style="border:1px solid rgba(244,239,230,0.14);border-radius:20px;padding:26px"><div class="fine" style="color:#F2C14E">02</div><div style="font-size:21px;margin-top:14px;line-height:1.3">Discern what to say yes and no to</div></div>
+    <div style="border:1px solid rgba(244,239,230,0.14);border-radius:20px;padding:26px"><div class="fine" style="color:#F2C14E">03</div><div style="font-size:21px;margin-top:14px;line-height:1.3">Repair quickly after mistakes</div></div>
+    <div style="border:1px solid rgba(244,239,230,0.14);border-radius:20px;padding:26px"><div class="fine" style="color:#F2C14E">04</div><div style="font-size:21px;margin-top:14px;line-height:1.3">Make wise decisions under pressure</div></div>
+    <div style="border:1px solid rgba(244,239,230,0.14);border-radius:20px;padding:26px"><div class="fine" style="color:#F2C14E">05</div><div style="font-size:21px;margin-top:14px;line-height:1.3">Stay connected through intensity</div></div>
+    <div style="border:1px solid rgba(244,239,230,0.14);border-radius:20px;padding:26px"><div class="fine" style="color:#F2C14E">06</div><div style="font-size:21px;margin-top:14px;line-height:1.3">Transform disagreements into clarity</div></div>
+    <div style="border:1px solid rgba(244,239,230,0.14);border-radius:20px;padding:26px"><div class="fine" style="color:#F2C14E">07</div><div style="font-size:21px;margin-top:14px;line-height:1.3">Lead from internal and relational alignment</div></div>
   </div>
 </section>
 
-
-
-<section class="mxv" aria-label="Testimonials"><div class="mxv-in"><div class="mxv-top"><div class="mxv-head">In their words</div><div class="mxv-nav"><button type="button" class="mxv-prev" aria-label="Previous testimonials">‹</button><button type="button" class="mxv-next" aria-label="More testimonials">›</button></div></div><div class="mxv-track"><figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">After attending Enliven Breathwork [guided by Carley], I felt incredibly grounded, clear, and emotionally regulated. Right after the session, I had to have a difficult conversation I’d been anxious about, unsure if I could express myself honestly. Thanks to the practice, I entered that conversation centered and open, which led to honest sharing and a much-needed resolution.</blockquote><button type="button" class="mxv-more" hidden>Read more</button><figcaption class="mxv-by"><img src="images/Carley.jpeg" alt="" loading="lazy"><span><span class="mxv-name">Suzanne Tan</span><span class="mxv-with">with Carley</span></span></figcaption></figure><figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">That was really lovely and I feel very grounded and blissed out right now! I especially enjoyed the tonal chanting/humming. I wasn’t sure what to expect but I really went on a journey and was fully zoned out and enjoying the moment.</blockquote><button type="button" class="mxv-more" hidden>Read more</button><figcaption class="mxv-by"><img src="images/web/j9.jpg" alt="" loading="lazy"><span><span class="mxv-name">Louise V.</span><span class="mxv-with">with Janine</span></span></figcaption></figure><figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">We were navigating a leadership change without clear decision boundaries. Simone helped us prepare for difficult conversations and find language that was both direct and constructive.</blockquote><button type="button" class="mxv-more" hidden>Read more</button><figcaption class="mxv-by"><img src="images/web/Simone.jpg" alt="" loading="lazy"><span><span class="mxv-name">Kylie, Co-Lead</span><span class="mxv-with">with Simone</span></span></figcaption></figure><figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">You have a gift! It was blissful.</blockquote><button type="button" class="mxv-more" hidden>Read more</button><figcaption class="mxv-by"><img src="images/web/j9.jpg" alt="" loading="lazy"><span><span class="mxv-name">Lindsey L.</span><span class="mxv-with">with Janine</span></span></figcaption></figure><figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">Carley is hands down my favorite collaborator! And I’ve worked with MANY.</blockquote><button type="button" class="mxv-more" hidden>Read more</button><figcaption class="mxv-by"><img src="images/Carley.jpeg" alt="" loading="lazy"><span><span class="mxv-name">Leah Diamond, co-facilitator of 5+ workshops with Carley</span><span class="mxv-with">with Carley</span></span></figcaption></figure></div><div class="mxv-dots" aria-hidden="true"></div></div></section><section style="padding:clamp(80px,11vw,150px) clamp(20px,5vw,64px);background:#13110D">
-  <div style="max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(48px,6vw,80px)">
-    <div style="display:flex;flex-direction:column;gap:20px;max-width:880px">
-      <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(36px,4.6vw,64px);line-height:1.05;text-wrap:balance">Your partnership is your core infrastructure. Let's give it the upgrade it deserves.</h2>
-      <p style="margin:0;font-size:19px;line-height:1.7;color:#CFC9BD">We support co-founders in building resilient relationships that lead badass businesses.</p>
+<!-- BUILD -->
+<section class="sec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(36px,5vw,64px);align-items:start;padding-top:0">
+  <div>
+    <h2 class="h2">Build the partnership your next chapter requires.</h2>
+    <p class="body" style="font-size:19px;margin:0 0 18px">MutuAlchemy is for co-founders and co-leaders who sense that the next level of the business requires a new level of partnership. Not because something is broken. Because something is ready to evolve.</p>
+  </div>
+  <div>
+    <div style="background:#FF6B4A;color:#0E0B1F;border-radius:28px;padding:clamp(24px,3.5vw,40px);font-family:Fraunces,serif">
+      <div style="font-size:clamp(24px,3vw,34px);line-height:1.2;font-style:italic;font-weight:600">What if a relational upgrade didn’t have to feel like going to the principal’s office?</div>
     </div>
-    <div style="display:flex;flex-direction:column">
-      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,56px);padding-bottom:18px;font-size:12px;letter-spacing:0.24em;text-transform:uppercase"><span style="color:#A9A397">Right now</span><span style="color: #E9B637; font-weight: 600">With MutuAlchemy</span></div>
-      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,56px);padding:22px 0;border-top:1px solid rgba(243,239,230,0.12);font-size:clamp(16px,1.6vw,20px);line-height:1.5"><span style="color:#A9A397">Decisions drag on for weeks</span><span>Decisions move, with clear ownership and agreed decision rules</span></div>
-      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,56px);padding:22px 0;border-top:1px solid rgba(243,239,230,0.12);font-size:clamp(16px,1.6vw,20px);line-height:1.5"><span style="color:#A9A397">The same conflict keeps looping</span><span>Conflict becomes information you can act on</span></div>
-      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,56px);padding:22px 0;border-top:1px solid rgba(243,239,230,0.12);font-size:clamp(16px,1.6vw,20px);line-height:1.5"><span style="color:#A9A397">Resentment goes unspoken</span><span>Concerns get named early and clearly</span></div>
-      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,56px);padding:22px 0;border-top:1px solid rgba(243,239,230,0.12);font-size:clamp(16px,1.6vw,20px);line-height:1.5"><span style="color:#A9A397">Misalignment resulting in repeatedly revisiting</span><span>You lead together from clarity</span></div>
-      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,56px);padding:22px 0;border-top:1px solid rgba(243,239,230,0.12);font-size:clamp(16px,1.6vw,20px);line-height:1.5"><span style="color:#A9A397">Growth strains the partnership</span><span>The partnership scales with the company</span></div>
-      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,56px);padding:22px 0;border-top:1px solid rgba(243,239,230,0.12);border-bottom:1px solid rgba(243,239,230,0.12);font-size:clamp(16px,1.6vw,20px);line-height:1.5"><span style="color:#A9A397">You avoid conflict and hope "it'll get better"</span><span>You have a clear practice to make it better</span></div>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(32px,5vw,80px);padding-top:clamp(16px,3vw,40px)">
-      <div style="display:flex;flex-direction:column;gap:20px">
-        <div style="font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #E9B637; font-weight: 600">What becomes possible</div>
-        <p style="margin:0;font-size:18px;line-height:1.8;color:#CFC9BD">Co-leaders make better decisions faster, stop avoiding hard conversations, strengthen trust before the stakes rise, turn conflict into clarity, work with difference as creative tension, build agreements that hold, understand each other's patterns, repair before rupture, lead from generosity rather than protection, and bring more play, truth, and resilience into the relationship.</p>
-      </div>
-      <div style="display:flex;flex-direction:column;justify-content:flex-end;gap:16px;font-family:'Cormorant Garamond',serif;font-size:clamp(26px,2.8vw,38px);line-height:1.2;font-weight:300">
-        
-        <p style="margin:0;color:#A9A397">The goal is not a conflict-free partnership.</p><p style="margin:0;color:#E9B637;font-style:italic">The goal is a partnership strong enough to metabolize conflict into an opportunity for growth.</p>
-      </div>
-    </div>
+    <p class="body" style="font-size:19px;margin:28px 0 0">The Co-Leadership Lab is a refreshing experience for co-founders and co-leaders ready to strengthen the relationship their work depends on. This is not a generic retreat. It is not a corporate offsite. And it is not a forced vulnerability circle.</p>
   </div>
 </section>
 
-
-
-<div style="position:relative;height:clamp(100px,22vw,300px);overflow:hidden;background:#0C0B09"><video data-mx-autoplay data-src="images/retreat-banner.mp4" poster="images/retreat-banner-poster.jpg" muted loop playsinline preload="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block"></video><div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#13110D 0%,rgba(12,11,9,0) 30%,rgba(12,11,9,0) 60%,#0C0B09 100%)"></div></div><section id="expect" style="padding:clamp(60px,9vw,120px) clamp(20px,5vw,64px) clamp(80px,11vw,150px)">
-  <div style="max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(56px,7vw,96px)">
-    <div style="display:flex;flex-direction:column;gap:24px;max-width:900px">
-      <div style="font-size: 17px; letter-spacing: 0.24em; text-transform: uppercase; color: #E9B637">What to expect</div>
-      <p style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(28px,3.2vw,44px);line-height:1.2;text-wrap:pretty">Our unconventional offer brings together the best of two tried and tested approaches in personal and relational growth: retreat and coaching. You end up with a customized and upgraded operating system for your partnership, applied in your context.</p>
-    </div>
-
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,4vw,56px);padding-top:40px;border-top:1px solid rgba(243,239,230,0.12)">
-      <div style="display:flex;align-items:baseline;gap:20px"><span style="font-family:'Cormorant Garamond',serif;font-size:clamp(64px,7vw,96px);line-height:0.8;color:#E9B637;font-weight:300">1</span><h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1.1">Intake: <em>name the bug</em></h3></div>
-      <div style="display:flex;flex-direction:column;gap:20px;font-size:18px;line-height:1.75;color:#CFC9BD">
-        <p style="margin:0">We meet you individually, then together. We look at which conflict versions you're running, what design patterns are in place, and what control flows are steering your relationship. That tells us what kind of upgrade your partnership needs.</p>
-        <p style="margin:0;color:#F3EFE6"><span style="color:#E9B637;font-weight:500">You get:</span> the core issue named before you arrive, so the weekend begins with the root cause.</p>
+<!-- WHAT TO EXPECT -->
+<section class="sec">
+  <div class="eyebrow" style="color:#3DDBC4">// the process</div>
+  <h2 class="h2">What to expect.</h2>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
+    <div class="card" style="grid-column:1 / -1;border-radius:32px">
+      <img src="images/web/retreat-deck-gong.jpg" alt="A sunlit wooden deck among tall pines, with lounge seating, a rug, plants and a gong" style="width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 50%;display:block">
+      <div style="padding:clamp(28px,4vw,52px);max-width:880px;display:flex;flex-direction:column;justify-content:center">
+        <div class="fine" style="color:#FF6B4A;font-size:15px">THE CORE · RESIDENTIAL RETREAT</div>
+        <h3 class="h3" style="font-size:clamp(36px,5vw,60px);line-height:1.02;margin:12px 0 18px">The reset.</h3>
+        <p class="lead" style="color:#F4EFE6;font-size:clamp(20px,2.3vw,24px);margin:0 0 20px">Step out of the office.<br>Step out of the loop.<br>Step into a brave, structured, deeply held space where the truth can finally breathe.</p>
+        <p class="body" style="font-size:18px;margin:0 0 18px">The retreat is immersive, creative, practical, and alive.<br>You will be supported by a team of experienced co-leadership coaches, conflict mediators, transformational facilitators and wellbeing practitioners with decades of experience facilitating high-stakes conversations and transformational spaces.<br>This is where you pause the default dynamic and enter a new field.</p>
+        <p class="body" style="font-size:18px;margin:0 0 18px">A small cohort of up to 10 vetted co-founders gathers in a beautiful nature-based setting for a weekend of relational repair, creative reconnection, nervous system recalibration, and practical partnership design.<br>You might start the day with a hot tub, sauna, cold plunge, sound meditation, or embodied practice.<br>Then you move into facilitated conversations, coaching, whole-group sessions, breakout work, and direct coaching support unleashing the real potential living inside your partnership.</p>
+        <p class="body" style="font-size:18px;margin:0 0 18px">You will learn the source code that makes high-performing co-leadership flow: how you practically build a strong relational foundation, and keep evolving it.<br>You will be with other co-founders who get it.<br>The relief of realizing, “Oh, we’re not the only ones with bugs in the relationship,” is real.</p>
+        <p class="body" style="font-size:18px;margin:0 0 22px">And yes — relational work can be energizing.<br>Even fun.<br>Even beautiful.</p>
+        <p class="getyou"><span class="fine" style="color:#F2C14E;font-size:15px">YOU GET ›</span> A personal energy boost, a relational reboot, shared language, clearer agreements, confidence in how to move forward, and a practical way to navigate your day to day with more ease.</p>
       </div>
     </div>
-
-    <div style="display:flex;flex-direction:column;gap:clamp(40px,5vw,64px);padding-top:40px;border-top:1px solid rgba(243,239,230,0.12)">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,4vw,56px)">
-        <div style="display:flex;align-items:baseline;gap:20px"><span style="font-family:'Cormorant Garamond',serif;font-size:clamp(64px,7vw,96px);line-height:0.8;color:#E9B637;font-weight:300">2</span><h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1.1">Residential retreat: <em>the reset</em></h3></div>
-        <div style="display:flex;flex-direction:column;gap:20px;font-size:18px;line-height:1.75;color:#CFC9BD">
-          <p style="margin:0">Our retreat is creative, engaging and effective. You’ll be supported by a team of conflict mediators, facilitators, coaches and wellbeing practitioners with decades of experience.</p>
-          <p style="margin:0">It is a brave, structured space where the truth can be named, the next chapter can be designed, and the relationship can become more conscious, whether it is ready to deepen, evolve, repair, or complete with integrity.</p>
-        </div>
-      </div>
-
-      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(110px,17vw,230px);gap:clamp(6px,1vw,12px)">
-        <div class="mx-trio" style="grid-column:span 2;grid-row:span 2;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:clamp(6px,1vw,12px)"><div style="grid-area:1 / 1 / 2 / 2;position:relative;overflow:hidden;border-radius:4px"><img src="images/web/two-chairs-new-pov.jpg" alt="Two lounge chairs facing a sunlit hillside" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 62%;display:block"></div><div style="grid-area:2 / 1 / 3 / 2;position:relative;overflow:hidden;border-radius:4px"><img src="images/web/retreat-lodge.jpg" alt="Barrel sauna on a deck below the lodge" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:30% center;display:block"><span style="position:absolute;left:clamp(10px,1.4vw,18px);bottom:clamp(8px,1.2vw,14px);font-size:clamp(13px,1.3vw,18px);font-weight:300;letter-spacing:0.02em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,0.65)">Sauna</span></div><div style="grid-area:1 / 2 / 3 / 3;position:relative;overflow:hidden;border-radius:4px"><img src="images/web/retreat-ice-plunge.jpg" alt="Outdoor cold plunge tub with floating flowers" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:40% center;display:block"><span style="position:absolute;left:clamp(10px,1.4vw,18px);bottom:clamp(8px,1.2vw,14px);font-size:clamp(13px,1.3vw,18px);font-weight:300;letter-spacing:0.02em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,0.65)">Cold Plunge</span></div></div>
-        <div style="grid-column:span 2;overflow:hidden;border-radius:4px"><img src="images/web/retreat-living-room.jpg" alt="Living room with forest views" style="width:100%;height:100%;object-fit:cover;display:block"></div>
-        <div style="grid-column:span 2;overflow:hidden;border-radius:4px"><img src="images/web/retreat-food-prep.jpg" alt="Nourishing food being prepared" style="width:100%;height:100%;object-fit:cover;display:block"></div>
-      </div>
-
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,4vw,56px);font-size:18px;line-height:1.75;color:#CFC9BD">
-        <p style="margin:0;font-family:'Cormorant Garamond',serif;font-size:clamp(24px,2.4vw,32px);line-height:1.3;color:#F3EFE6;font-weight:300">Picture a small group of up to 10 cofounders hitting pause on the office for a weekend in a beautiful nature-based setting, learning how to refactor your partnership for more clarity and ease.</p>
-        <div style="display:flex;flex-direction:column;gap:20px">
-          <p style="margin:0">Start the day with a sauna, soak or cold plunge, maybe a sound meditation. Dive into conversations that help you remember why you like each other ;-), and learn the source code and languages that make high-performing partnerships flow. A mix of whole-group and breakout sessions with your coach.</p>
-          <p style="margin:0">Be with fellow cofounders who get it. Realize you're not the only ones with bugs in your relationship. Be supported by an experienced team who model co-leadership while they coach it. And yes, relational work can be fun and energizing!</p>
-        </div>
-      </div>
-
-      <div class="mx-rooms" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(150px,26vw,360px);gap:clamp(6px,1vw,12px)">
-        <div style="overflow:hidden;border-radius:4px"><img src="images/web/retreat-bedroom-3.jpg" alt="Bedroom" style="width:100%;height:100%;object-fit:cover;display:block"></div>
-        <div style="overflow:hidden;border-radius:4px"><img src="images/web/retreat-bedroom-1.jpg" alt="Bedroom" style="width:100%;height:100%;object-fit:cover;display:block"></div>
-        <div style="overflow:hidden;border-radius:4px"><img src="images/web/retreat-bedroom-2.jpg" alt="Bedroom" style="width:100%;height:100%;object-fit:cover;display:block"></div>
-      </div>
-
-      <p style="margin:0;max-width:820px;font-size:18px;line-height:1.75;color:#F3EFE6"><span style="color:#E9B637;font-weight:500">You get:</span> a personal boost of energy and a relational reboot. Clarity on how to move forward, confidence, shared language for making wise decisions, and a way to navigate conflict with ease.</p>
-    </div>
-
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,4vw,56px);padding-top:40px;border-top:1px solid rgba(243,239,230,0.12)">
-      <div style="display:flex;align-items:baseline;gap:20px"><span style="font-family:'Cormorant Garamond',serif;font-size:clamp(64px,7vw,96px);line-height:0.8;color:#E9B637;font-weight:300">3</span><h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1.1">Integration: <em>the upgrade</em></h3></div>
-      <div style="display:flex;flex-direction:column;gap:20px;font-size:18px;line-height:1.75;color:#CFC9BD">
-        <p style="margin:0">Six integration sessions with your coach. We apply what you learned at the retreat to your specific operational tensions. We decide together on the rhythm you need, from weekly to monthly.</p>
-        <p style="margin:0;color:#F3EFE6"><span style="color:#E9B637;font-weight:500">You get:</span> an installed relationship upgrade, because you practice it in the decisions you are already making. Insight becomes behavior, and behavior becomes a new way of working.</p>
+    <div class="card">
+      <img src="images/web/retreat-living-room.jpg" alt="A warm living room with wood ceilings and tall windows onto the trees" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block">
+      <div style="padding:clamp(24px,3vw,30px)">
+        <div class="fine" style="color:#FF6B4A;font-size:15px">BEFORE · INTAKE</div>
+        <h3 class="h3">Name the bug.</h3>
+        <p class="body" style="font-size:17px;margin:0 0 18px">We meet you individually, then together. We look at which conflict versions you’re running, what design patterns are in place, and what control flows are steering your relationship. That tells us what kind of upgrade your partnership needs.</p>
+        <p class="getyou"><span class="fine" style="color:#F2C14E;font-size:15px">YOU GET ›</span> the core issue named before you arrive, so the weekend begins with the root cause.</p>
       </div>
     </div>
-
-    <div style="display:flex;justify-content:center;padding-top:16px">
-      <a href="https://tally.so/r/6D2gdA" style="background:#E9B637;color:#0C0B09;padding:18px 36px;border-radius:999px;font-size:15px;font-weight:500;letter-spacing:0.05em" class="mx-btn">Apply for the February cohort</a>
+    <div class="card">
+      <img src="images/web/two-chairs-new-pov.jpg" alt="Two empty slatted lounge chairs facing a green lawn under an oak" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block">
+      <div style="padding:clamp(24px,3vw,30px)">
+        <div class="fine" style="color:#FF6B4A;font-size:15px">AFTER · INTEGRATION</div>
+        <h3 class="h3">The upgrade.</h3>
+        <p class="body" style="font-size:17px;margin:0 0 18px">Transformation lands when insights become practice. After the retreat, you receive six integration sessions with your coach, applied to your actual operational tensions, leadership decisions, and partnership rhythms. This is where insight becomes behavior. Behavior becomes trust. Trust becomes a new way of working.</p>
+        <p class="getyou"><span class="fine" style="color:#F2C14E;font-size:15px">YOU GET ›</span> a relationship upgrade that gets installed into the real operating system of your company.</p>
+      </div>
     </div>
-  </div>
-</section><section style="padding:0 clamp(20px,5vw,64px) clamp(80px,11vw,150px)">
-  <div style="max-width:1160px;margin:0 auto;border:1px solid rgba(233,182,55,0.45);border-radius:6px;padding:clamp(32px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(32px,5vw,72px)">
-    <div style="display:flex;flex-direction:column;gap:20px">
-      <div style="font-size: 17px; letter-spacing: 0.24em; text-transform: uppercase; color: #CFC9BD">Optional</div>
-      <h2 style="margin: 0; font-family: 'Cormorant Garamond',serif; font-weight: 300; font-size: clamp(34px,4vw,54px); line-height: 1.05; color: #E9B637">“Can’t wait ‘til Feb” - Package</h2>
-      <p style="margin:0;font-size:18px;line-height:1.7;color:#CFC9BD">Already stuck in a loop with a decision that can't wait? Start now.</p>
-      <p style="margin:0;font-size:16px;line-height:1.7;color:#A9A397;font-style:italic">This is not about forcing harmony. It's about helping you get clear enough to decide well, even inside conflict.</p>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:0">
-      <div style="font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #E9B637; padding-bottom: 14px">Together we will:</div>
-      <div style="padding:16px 0;border-top:1px solid rgba(243,239,230,0.12);font-size:17px;line-height:1.55">Discover what's underneath the tensions and the conflict you're experiencing.</div>
-      <div style="padding:16px 0;border-top:1px solid rgba(243,239,230,0.12);font-size:17px;line-height:1.55">Trace the underlying patterns.</div>
-      <div style="padding:16px 0;border-top:1px solid rgba(243,239,230,0.12);font-size:17px;line-height:1.55">Develop a clear plan on how to move forward.</div>
-      <div style="padding:16px 0;border-top:1px solid rgba(243,239,230,0.12);border-bottom:1px solid rgba(243,239,230,0.12);font-size:17px;line-height:1.55">Up to 10h of sessions + in between support, weekly, individually and jointly.</div>
-      <a href="mailto:simone@unfoldingflow.co?subject=Can%E2%80%99t%20wait%20%E2%80%98til%20Feb%20Package" style="align-self:flex-start;margin-top:28px;color:#F3EFE6;font-size:15px;letter-spacing:0.04em;border-bottom:1px solid rgba(233,182,55,0.6);padding-bottom:4px">Start now · from $<span style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-family: -webkit-standard; font-size: medium; letter-spacing: normal;">5555</span></a>
+    <div class="card">
+      <div style="padding:clamp(24px,3vw,30px)">
+        <div class="fine" style="color:#FF6B4A;font-size:15px">OPTIONAL · CAN’T WAIT ’TIL FEBRUARY</div>
+        <h3 class="h3">Already stuck in a loop with a decision that cannot wait?</h3>
+        <p class="body" style="font-size:17px;margin:0 0 18px">This package is for co-founders who need immediate support with a stalled decision, disagreement or conflict that is affecting the business.</p>
+        <ul style="margin:0 0 24px;padding:0;list-style:none;font-size:17px">
+          <li style="padding:12px 0;border-top:1px solid rgba(244,239,230,0.14)">Name the real issue without collapsing into blame</li>
+          <li style="padding:12px 0;border-top:1px solid rgba(244,239,230,0.14)">Clarify what decision or repair is needed now</li>
+          <li style="padding:12px 0;border-top:1px solid rgba(244,239,230,0.14);border-bottom:1px solid rgba(244,239,230,0.14)">Create a practical plan for how to move forward</li>
+        </ul>
+        <a href="#apply" class="cta" style="background:#3DDBC4;color:#0E0B1F;font-size:16px;padding:16px 28px">Apply for support</a>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="mxv" aria-label="Testimonials"><div class="mxv-in"><div class="mxv-top"><div class="mxv-head">In their words</div><div class="mxv-nav"><button type="button" class="mxv-prev" aria-label="Previous testimonials">‹</button><button type="button" class="mxv-next" aria-label="More testimonials">›</button></div></div><div class="mxv-track"><figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">I came in feeling pressure to respond to everything at once. Simone helped us step back, work through decisions together, and distinguish what was urgent from what could wait. That gave me a steadier way to lead.</blockquote><button type="button" class="mxv-more" hidden>Read more</button><figcaption class="mxv-by"><img src="images/web/Simone.jpg" alt="" loading="lazy"><span><span class="mxv-name">Eric, Co-Lead</span><span class="mxv-with">with Simone</span></span></figcaption></figure><figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">I’ve never felt so relaxed as I did with Janine. She creates a nurturing, restorative experience from start to finish.</blockquote><button type="button" class="mxv-more" hidden>Read more</button><figcaption class="mxv-by"><img src="images/web/j9.jpg" alt="" loading="lazy"><span><span class="mxv-name">Katherine D.</span><span class="mxv-with">with Janine</span></span></figcaption></figure><figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">Carley’s work with our team sometimes felt unconventional, but it allowed team members at all levels to explore our own needs and patterns both personally and within the larger group dynamics. <br><br>Critical to her approach was the way she created room for us to exercise agency throughout the process, which created space for more meaningful and longstanding change. Through this process, we were able to explore the intersection of our personal and group values, establish helpful new patterns, and evolve into a better version of ourselves. <br><br>Her work challenged each of us to really think differently about how we come together in the workplace. As a senior leader tasked with transitioning a legacy organization, working with Carley was genuinely transformative.</blockquote><button type="button" class="mxv-more" hidden>Read more</button><figcaption class="mxv-by"><img src="images/Carley.jpeg" alt="" loading="lazy"><span><span class="mxv-name">Jess Sands, non-profit leadership</span><span class="mxv-with">with Carley</span></span></figcaption></figure><figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">I was carrying a lot of responsibility while trying to help a new leadership arrangement take shape. Simone made space for the tensions we needed to address and offered practical ways to move conversations toward decisions.</blockquote><button type="button" class="mxv-more" hidden>Read more</button><figcaption class="mxv-by"><img src="images/web/Simone.jpg" alt="" loading="lazy"><span><span class="mxv-name">Jeremy, Co-Lead</span><span class="mxv-with">with Simone</span></span></figcaption></figure></div><div class="mxv-dots" aria-hidden="true"></div></div></section>
-
-<section id="team" style="padding:clamp(80px,11vw,150px) clamp(16px,5vw,64px)">
-  <div style="max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(32px,4vw,56px)">
-    <div style="display:flex;flex-direction:column;gap:20px;max-width:760px;margin:0 auto;text-align:center;align-items:center">
-      <div style="font-size:12px;letter-spacing:0.24em;text-transform:uppercase;color:#E9B637">Meet the team</div>
-      <p style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(26px,3vw,40px);line-height:1.25;text-wrap:balance">Our individual experiences span from men's retreats to transformational facilitation, conflict mediation, sound and energy healing. Together we are a force field for positive change.</p>
+<!-- OUTCOMES -->
+<section style="padding:clamp(64px,9vw,110px) clamp(20px,5.6vw,72px);background:#17122E;box-sizing:border-box">
+  <div style="max-width:1136px;margin:0 auto">
+    <div class="eyebrow" style="color:#F2C14E">// what you leave with</div>
+    <h2 class="h2">You’ll leave with what matters most to you.</h2>
+    <div class="grid" style="gap:20px">
+      <div style="padding:28px;border-radius:24px;background:#0E0B1F"><div class="fine" style="color:#FF6B4A">01</div><h3 class="h3" style="font-size:24px;margin:12px 0 10px">A Clearer Shared Vision</h3><p class="body" style="font-size:17px">You’ll reconnect to the deeper “why” of your partnership and clarify where you’re going together, not just as a company, but as humans leading something that matters.</p></div>
+      <div style="padding:28px;border-radius:24px;background:#0E0B1F"><div class="fine" style="color:#FF6B4A">02</div><h3 class="h3" style="font-size:24px;margin:12px 0 10px">A Better Understanding of Each Other</h3><p class="body" style="font-size:17px">Through story, archetype work, reflection, and facilitated dialogue, you’ll understand each other’s strengths, needs, and leadership patterns in a way that creates more compassion and less reactivity.</p></div>
+      <div style="padding:28px;border-radius:24px;background:#0E0B1F"><div class="fine" style="color:#FF6B4A">03</div><h3 class="h3" style="font-size:24px;margin:12px 0 10px">A Map of Your Partnership Strengths and Growth Areas</h3><p class="body" style="font-size:17px">Using a partnership framework and guided coaching, you’ll identify what’s already working in your dynamic and where the next level of trust, respect, generosity, and support needs to be built.</p></div>
+      <div style="padding:28px;border-radius:24px;background:#0E0B1F"><div class="fine" style="color:#FF6B4A">04</div><h3 class="h3" style="font-size:24px;margin:12px 0 10px">Tools for Navigating Conflict</h3><p class="body" style="font-size:17px">You’ll learn how conflict lives in the nervous system, how to notice your patterns in real time, and how to transform friction into clarity.</p></div>
+      <div style="padding:28px;border-radius:24px;background:#0E0B1F"><div class="fine" style="color:#FF6B4A">05</div><h3 class="h3" style="font-size:24px;margin:12px 0 10px">A Deeper Capacity to Listen and Be Heard</h3><p class="body" style="font-size:17px">You’ll practice listening not just for words, but for truth, emotion, meaning, and possibility, so hard conversations become less threatening and more productive.</p></div>
+      <div style="padding:28px;border-radius:24px;background:#0E0B1F"><div class="fine" style="color:#FF6B4A">06</div><h3 class="h3" style="font-size:24px;margin:12px 0 10px">A Renewed Commitment to the Partnership</h3><p class="body" style="font-size:17px">You’ll name what needs to be released in order to be all-in: old stories, assumptions, disappointments, withheld truth, control patterns, or unspoken fears.</p></div>
+      <div style="padding:28px;border-radius:24px;background:#0E0B1F"><div class="fine" style="color:#FF6B4A">07</div><h3 class="h3" style="font-size:24px;margin:12px 0 10px">A Felt Sense of Connection, Play, and Aliveness</h3><p class="body" style="font-size:17px">This is not a stiff corporate offsite. There will be wellness, nature, humor, sound, movement, yummy food, story, and play, because trust is not only built through serious conversations. It’s built through shared positive experience.</p></div>
+      <div style="padding:28px;border-radius:24px;background:#0E0B1F"><div class="fine" style="color:#FF6B4A">08</div><h3 class="h3" style="font-size:24px;margin:12px 0 10px">A More Resilient Co-Founder Operating System</h3><p class="body" style="font-size:17px">You’ll get a shared language and practices, and deeper relational awareness that you can bring back into your day to day immediately.</p></div>
     </div>
-
-    <div class="mx-team" style="position:relative;max-width:1000px;width:100%;margin:0 auto;height:clamp(460px,58vw,600px)">
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible">
-        <line x1="50" y1="16" x2="14" y2="44" stroke="#E9B637" data-e="sc" stroke-opacity="0.28" stroke-width="1" vector-effect="non-scaling-stroke"></line>
-        <line x1="50" y1="16" x2="86" y2="44" stroke="#E9B637" data-e="sj" stroke-opacity="0.28" stroke-width="1" vector-effect="non-scaling-stroke"></line>
-        <line x1="50" y1="16" x2="30" y2="80" stroke="#E9B637" data-e="sd" stroke-opacity="0.28" stroke-width="1" vector-effect="non-scaling-stroke"></line>
-        <line x1="50" y1="16" x2="70" y2="80" stroke="#E9B637" data-e="sh" stroke-opacity="0.28" stroke-width="1" vector-effect="non-scaling-stroke"></line>
-        <line x1="14" y1="44" x2="86" y2="44" stroke="#E9B637" data-e="cj" stroke-opacity="0.28" stroke-width="1" vector-effect="non-scaling-stroke"></line>
-        <line x1="14" y1="44" x2="30" y2="80" stroke="#E9B637" data-e="cd" stroke-opacity="0.28" stroke-width="1" vector-effect="non-scaling-stroke"></line>
-        <line x1="14" y1="44" x2="70" y2="80" stroke="#E9B637" data-e="ch" stroke-opacity="0.28" stroke-width="1" vector-effect="non-scaling-stroke"></line>
-        <line x1="86" y1="44" x2="30" y2="80" stroke="#E9B637" data-e="jd" stroke-opacity="0.28" stroke-width="1" vector-effect="non-scaling-stroke"></line>
-        <line x1="86" y1="44" x2="70" y2="80" stroke="#E9B637" data-e="jh" stroke-opacity="0.28" stroke-width="1" vector-effect="non-scaling-stroke"></line>
-        <line x1="30" y1="80" x2="70" y2="80" stroke="#E9B637" data-e="dh" stroke-opacity="0.28" stroke-width="1" vector-effect="non-scaling-stroke"></line>
-      </svg>
-      <div aria-hidden="true" style="position:absolute;left:50%;top:50%;width:46%;height:60%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side, rgba(233,182,55,0.10), rgba(233,182,55,0));animation:breathe 8s ease-in-out infinite;pointer-events:none"></div>
-
-      <div data-who="simone" role="button" tabindex="0" aria-label="Read Simone Torrey's story" style="position:absolute;left:50%;top:16%;width:0;height:0;cursor:pointer">
-        <div style="position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:clamp(84px,12vw,140px);height:clamp(84px,12vw,140px);border-radius:50%;background:repeating-linear-gradient(135deg,#1C1A15 0 6px,#16140F 6px 12px);border:1px solid rgba(233,182,55,0.35);box-shadow:0 0 0 6px #0C0B09,0 0 40px rgba(233,182,55,0);display:flex;align-items:center;justify-content:center;transition:border-color .4s,box-shadow .4s"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.1em;color:#7E786C"><img src="images/web/Simone.jpg" alt="Simone Torrey" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block"></span></div>
-        <div style="position:absolute;left:0;top:calc(clamp(84px,12vw,140px) / 2 + 14px);transform:translateX(-50%);width:clamp(130px,20vw,220px);text-align:center;display:flex;flex-direction:column;gap:4px"><span style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2vw,24px);line-height:1.1;color:#F3EFE6">Simone Torrey</span><span style="font-size:clamp(10px,1vw,12px);letter-spacing:0.14em;text-transform:uppercase;color:#E9B637;line-height:1.4">Conflict Mediator · Integral Facilitator</span></div>
-      </div>
-
-      <div data-who="carley" role="button" tabindex="0" aria-label="Read Dr. Carley Corrado's story" style="position:absolute;left:14%;top:44%;width:0;height:0;cursor:pointer">
-        <div style="position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:clamp(76px,10.5vw,124px);height:clamp(76px,10.5vw,124px);border-radius:50%;background:repeating-linear-gradient(135deg,#1C1A15 0 6px,#16140F 6px 12px);border:1px solid rgba(233,182,55,0.35);box-shadow:0 0 0 6px #0C0B09,0 0 40px rgba(233,182,55,0);display:flex;align-items:center;justify-content:center;transition:border-color .4s,box-shadow .4s"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.1em;color:#7E786C"><img src="images/Carley.jpeg" alt="Dr. Carley Corrado" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block"></span></div>
-        <div style="position:absolute;left:0;top:calc(clamp(76px,10.5vw,124px) / 2 + 14px);transform:translateX(-50%);width:clamp(120px,20vw,220px);text-align:center;display:flex;flex-direction:column;gap:4px"><span style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2vw,24px);line-height:1.1;color:#F3EFE6">Dr. Carley Corrado</span><span style="font-size:clamp(10px,1vw,12px);letter-spacing:0.14em;text-transform:uppercase;color:#E9B637;line-height:1.4">Team Building Facilitator · Transformational Coach</span></div>
-      </div>
-
-      <div data-who="janine" role="button" tabindex="0" aria-label="Read Janine Cook's story" style="position:absolute;left:86%;top:44%;width:0;height:0;cursor:pointer">
-        <div style="position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:clamp(76px,10.5vw,124px);height:clamp(76px,10.5vw,124px);border-radius:50%;background:repeating-linear-gradient(135deg,#1C1A15 0 6px,#16140F 6px 12px);border:1px solid rgba(233,182,55,0.35);box-shadow:0 0 0 6px #0C0B09,0 0 40px rgba(233,182,55,0);display:flex;align-items:center;justify-content:center;transition:border-color .4s,box-shadow .4s"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.1em;color:#7E786C"><img src="images/web/j9.jpg" alt="Janine Cook, j9 the Angel" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block"></span></div>
-        <div style="position:absolute;left:0;top:calc(clamp(76px,10.5vw,124px) / 2 + 14px);transform:translateX(-50%);width:clamp(120px,20vw,220px);text-align:center;display:flex;flex-direction:column;gap:4px"><span style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2vw,24px);line-height:1.1;color:#F3EFE6">Janine Cook, j9 the Angel</span><span style="font-size:clamp(10px,1vw,12px);letter-spacing:0.14em;text-transform:uppercase;color:#E9B637;line-height:1.4">Vocal Alchemist · Sound &amp; Energy Healer · DJ</span></div>
-      </div>
-
-      <div data-who="dave" role="button" tabindex="0" aria-label="Read Dave Klaus's story" style="position:absolute;left:30%;top:80%;width:0;height:0;cursor:pointer">
-        <div style="position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:clamp(76px,10.5vw,124px);height:clamp(76px,10.5vw,124px);border-radius:50%;background:repeating-linear-gradient(135deg,#1C1A15 0 6px,#16140F 6px 12px);border:1px solid rgba(233,182,55,0.35);box-shadow:0 0 0 6px #0C0B09,0 0 40px rgba(233,182,55,0);display:flex;align-items:center;justify-content:center;transition:border-color .4s,box-shadow .4s"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.1em;color:#7E786C"><img src="images/web/Dave.jpg" alt="Dave Klaus" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block"></span></div>
-        <div style="position:absolute;left:0;top:calc(clamp(76px,10.5vw,124px) / 2 + 14px);transform:translateX(-50%);width:clamp(120px,20vw,220px);text-align:center;display:flex;flex-direction:column;gap:4px"><span style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2vw,24px);line-height:1.1;color:#F3EFE6">Dave Klaus</span><span style="font-size:clamp(10px,1vw,12px);letter-spacing:0.14em;text-transform:uppercase;color:#E9B637;line-height:1.4">Life Coach · Zen Priest</span></div>
-      </div>
-
-      <div data-who="shawn" role="button" tabindex="0" aria-label="Read Shawn Tuttle's story" style="position:absolute;left:70%;top:80%;width:0;height:0;cursor:pointer">
-        <div style="position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:clamp(76px,10.5vw,124px);height:clamp(76px,10.5vw,124px);border-radius:50%;background:repeating-linear-gradient(135deg,#1C1A15 0 6px,#16140F 6px 12px);border:1px solid rgba(233,182,55,0.35);box-shadow:0 0 0 6px #0C0B09,0 0 40px rgba(233,182,55,0);display:flex;align-items:center;justify-content:center;transition:border-color .4s,box-shadow .4s"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.1em;color:#7E786C"><img src="images/Shawn.jpg" alt="Shawn Tuttle" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block"></span></div>
-        <div style="position:absolute;left:0;top:calc(clamp(76px,10.5vw,124px) / 2 + 14px);transform:translateX(-50%);width:clamp(120px,20vw,220px);text-align:center;display:flex;flex-direction:column;gap:4px"><span style="font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2vw,24px);line-height:1.1;color:#F3EFE6">Shawn Tuttle</span><span style="font-size:clamp(10px,1vw,12px);letter-spacing:0.14em;text-transform:uppercase;color:#E9B637;line-height:1.4">Transition Coach</span></div>
-      </div>
-    </div>
-
-    <div class="mx-bios" style="max-width:820px;width:100%;box-sizing:border-box;margin:clamp(48px,6vw,72px) auto 0;min-height:260px;padding:clamp(28px,4vw,44px);border:1px solid rgba(243,239,230,0.1);border-radius:6px;background:#13110D;transition:opacity .4s">
-      <div class="mx-bio-hint" style="height:100%;min-height:180px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:#A9A397">Hover over a team member to read their story.</div>
-        <div class="mx-bio" data-who="simone" style="display:flex;flex-direction:column;gap:18px">
-          <div style="display:flex;flex-direction:column;gap:6px"><h3 style="margin:0;font-weight:400;font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3vw,38px);line-height:1.1">Simone Torrey</h3><span style="font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#E9B637">Conflict Mediator · Integral Facilitator</span></div>
-          <p style="margin:0;font-size:17px;line-height:1.75;color:#CFC9BD">Simone Torrey co-founded and co-led multiple businesses. She has seen partnerships end in heartbreak and in grace, and each one changed her. Those experiences taught her that co-leadership needs both structure and tending. She brings two decades of leadership support and conflict transformation, an MA in Leadership from Saint Mary's, and certifications as a conflict mediator and integral facilitator. Her clients have included the European Commission, the World Bank, UC Berkeley, Burning Man, Homeboy Industries, and startups like The Go Game.</p>
-          <p style="margin:0;font-size:17px;line-height:1.75;color:#CFC9BD">Simone holds the whole field, so every perspective matters and disagreement becomes a doorway to deeper truth. Her work draws on alchemical principles, ritual, embodiment, neuroscience, and meditation, and on the natural rhythms of beginnings, thresholds, endings, and renewal.</p>
-        </div>
-        <div class="mx-bio" data-who="carley" style="display:flex;flex-direction:column;gap:18px">
-          <div style="display:flex;flex-direction:column;gap:6px"><h3 style="margin:0;font-weight:400;font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3vw,38px);line-height:1.1">Dr. Carley Corrado</h3><span style="font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#E9B637">Team Building Facilitator · Transformational Coach</span></div>
-          <p style="margin:0;font-size:17px;line-height:1.75;color:#CFC9BD">Dr. Carley Corrado holds a PhD in chemistry, did postdoctoral research in physics, and spent a career in renewable energy, including research that launched a startup developing plant-optimized solar technology for greenhouses.</p>
-          <p style="margin:0;font-size:17px;line-height:1.75;color:#CFC9BD">Burnout culture, which she experienced while building a startup with experts at NASA, Stanford, and Berkeley Lab, led her to transformational leadership and a new path. She created the Enliven Approach, which joins strategic execution with intention, embodied practice, and receptivity to a greater intelligence.</p>
-        </div>
-        <div class="mx-bio" data-who="dave" style="display:flex;flex-direction:column;gap:18px">
-          <div style="display:flex;flex-direction:column;gap:6px"><h3 style="margin:0;font-weight:400;font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3vw,38px);line-height:1.1">Dave Klaus</h3><span style="font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#E9B637">Life Coach · Zen Priest</span></div>
-          <p style="margin:0;font-size:17px;line-height:1.75;color:#CFC9BD">Dave is a life coach, consultant, and Zen priest. He retired in 2022 after twenty-six years as a criminal trial lawyer with the Alameda County Public Defender, following two years as an appellate lawyer with the Ohio Public Defender.</p>
-          <p style="margin:0;font-size:17px;line-height:1.75;color:#CFC9BD">He coaches public defenders and others facing burnout, anxiety, and secondary trauma. He is an ordained Zen priest and a certified Mondo Zen facilitator, holds a master's degree in Marriage and Family Therapy, is a Level One Practitioner in Internal Family Systems, and is a Certified CoLeader with the ManKind Project.</p>
-        </div>
-        <div class="mx-bio" data-who="shawn" style="display:flex;flex-direction:column;gap:18px">
-          <div style="display:flex;flex-direction:column;gap:6px"><h3 style="margin:0;font-weight:400;font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3vw,38px);line-height:1.1">Shawn Tuttle</h3><span style="font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#E9B637">Transition Coach</span></div>
-          <p style="margin:0;font-size:17px;line-height:1.75;color:#CFC9BD">Shawn is a transition coach with a background in software engineering, technical mentoring, and entrepreneurship. She spent eight years in software engineering at GetWellNetwork, guiding developers through pairing, code reviews, and one-to-one mentoring. She previously founded Natural Professional, coaching creative women entrepreneurs in mindful productivity, and she is the author of 50 Ways to Kick Ass without Kicking Your Own Ass.</p>
-          <p style="margin:0;font-size:17px;line-height:1.75;color:#CFC9BD">She helps people navigate complexity and change, recognize their patterns, and find approaches that fit them rather than a prescribed solution. At 41, she became a digital nomad, learning through experimentation rather than waiting for certainty, and that experience shapes how she supports transitions.</p>
-        </div>
-        <div class="mx-bio" data-who="janine" style="display:flex;flex-direction:column;gap:18px">
-          <div style="display:flex;flex-direction:column;gap:6px"><h3 style="margin:0;font-weight:400;font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3vw,38px);line-height:1.1">Janine Cook, j9 the Angel</h3><span style="font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#E9B637">Vocal Alchemist · Sound &amp; Energy Healer · DJ</span></div>
-          <p style="margin:0;font-size:17px;line-height:1.75;color:#CFC9BD">Janine weaves music, voice, and embodied healing into transformative experiences. With decades in the beauty and healing arts and years as a Bay Area DJ, she understands frequency as a pathway to connection and expression.</p>
-          <p style="margin:0;font-size:17px;line-height:1.75;color:#CFC9BD">Through vocal toning, song, breathwork, meditation, sound healing, and somatic exploration, she helps people reconnect with their bodies and their authentic voice. Her studies in Reiki, Egyptian Sekhem, Conscious Healing, and sound healing bridge ancient traditions with creative, embodied practice.</p>
-        </div>
-
-    </div>
+    <p style="font-family:Fraunces,serif;font-size:clamp(22px,2.6vw,30px);line-height:1.3;margin:clamp(40px,6vw,56px) 0 0;max-width:820px">Your co-founder relationship is not a “soft” part of the business. It is the field where decisions are made, risks are held, vision is clarified, and momentum is either created or drained. <em style="color:#F2C14E">This is where partnership becomes power.</em></p>
   </div>
 </section>
 
-<section class="mxv" aria-label="Testimonials"><div class="mxv-in"><div class="mxv-top"><div class="mxv-head">In their words</div><div class="mxv-nav"><button type="button" class="mxv-prev" aria-label="Previous testimonials">‹</button><button type="button" class="mxv-next" aria-label="More testimonials">›</button></div></div><div class="mxv-track"><figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">What stood out most was how Carley walked beside me, not ahead of me, leaving space for me to come into my own knowing. She held such attuned presence, allowing me to uncover truths I didn’t even have words for before.</blockquote><button type="button" class="mxv-more" hidden>Read more</button><figcaption class="mxv-by"><img src="images/Carley.jpeg" alt="" loading="lazy"><span><span class="mxv-name">Dr. P.F., Clinical Psychologist</span><span class="mxv-with">with Carley</span></span></figcaption></figure><figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">It’s almost impossible for me to feel relaxed and let go, but today I was transported to another dimension. It was transcendental!</blockquote><button type="button" class="mxv-more" hidden>Read more</button><figcaption class="mxv-by"><img src="images/web/j9.jpg" alt="" loading="lazy"><span><span class="mxv-name">Connie W.</span><span class="mxv-with">with Janine</span></span></figcaption></figure><figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">Simone helped me hone in on my priorities and helped my team flow through a process that was natural and energizing. I have since referred Simone to other clients who were happy working with her. Simone is professional, caring, empathic, intuitive, skilled, and easy to relate to. I would hire her again in an instant.</blockquote><button type="button" class="mxv-more" hidden>Read more</button><figcaption class="mxv-by"><img src="images/web/Simone.jpg" alt="" loading="lazy"><span><span class="mxv-name">David, Director</span><span class="mxv-with">with Simone</span></span></figcaption></figure><figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">Janine holds ancient vocal codes, and they absolutely create and transform sacred space.</blockquote><button type="button" class="mxv-more" hidden>Read more</button><figcaption class="mxv-by"><img src="images/web/j9.jpg" alt="" loading="lazy"><span><span class="mxv-name">Dani F.</span><span class="mxv-with">with Janine</span></span></figcaption></figure><figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">[Working] with Carley was deeply transformational for me as an entrepreneur. Having worked with many different mentors, teachers and facilitators over the last decade Carley stood out for her ability to create a genuine inner shift…</blockquote><button type="button" class="mxv-more" hidden>Read more</button><figcaption class="mxv-by"><img src="images/Carley.jpeg" alt="" loading="lazy"><span><span class="mxv-name">Jack Childs, Founder, Hockey Mentors CIC</span><span class="mxv-with">with Carley</span></span></figcaption></figure></div><div class="mxv-dots" aria-hidden="true"></div></div></section><section id="apply" style="padding:clamp(80px,11vw,150px) clamp(20px,5vw,64px);background:#13110D;border-top:1px solid rgba(233,182,55,0.25)">
-  <div style="max-width:1160px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(40px,6vw,96px);align-items:center">
-    <div style="display:flex;flex-direction:column;gap:28px">
-      <div style="font-size:12px;letter-spacing:0.24em;text-transform:uppercase;color:#E9B637">Your investment in your partnership</div>
-      <div style="font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(72px,10vw,140px);line-height:0.9;letter-spacing:-0.02em">$22,222</div>
-      <div style="font-size:18px;color:#CFC9BD">paid in full.</div>
-      <div style="display:flex;flex-direction:column">
-        <div style="display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-top:1px solid rgba(243,239,230,0.12);font-size:17px"><span style="color:#CFC9BD">Teams of three</span><span style="font-style:italic">$33,333</span></div>
-        <div style="display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-top:1px solid rgba(243,239,230,0.12);font-size:17px"><span style="color:#CFC9BD">Optional: The ‘Can’t wait ‘til Feb’ Package</span><span>$5555</span></div>
-        <div style="padding:18px 0;border-top:1px solid rgba(243,239,230,0.12);border-bottom:1px solid rgba(243,239,230,0.12);font-size:15px;color:#E9B637">Early bird pricing until 12/31/2026, then the price goes up by 10%</div>
-      </div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:28px;padding:clamp(32px,5vw,56px);border:1px solid rgba(233,182,55,0.45);border-radius:6px;background:#0C0B09">
-      <p style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(28px,3vw,40px);line-height:1.2">Apply for your place in the <em style="color:#E9B637">February</em> cohort.</p>
-      <p style="margin:0;font-size:17px;line-height:1.7;color:#CFC9BD">We have space for up to 10 cofounders.</p>
-      <a href="https://tally.so/r/6D2gdA" style="align-self:flex-start;background:#E9B637;color:#0C0B09;padding:20px 44px;border-radius:999px;font-size:16px;font-weight:500;letter-spacing:0.05em" class="mx-btn">Apply</a>
-      <p style="margin:0;font-size:15px;line-height:1.7;color:#A9A397;font-style:italic">We carefully evaluate each application. If we don't believe this is the right next step for your partnership, we'll tell you honestly.&nbsp;</p>
-    </div>
-  </div>
+<!-- LODGE STRIP -->
+<section style="position:relative;height:clamp(100px,22vw,300px);overflow:hidden;background:#0E0B1F">
+  <video data-mx-autoplay data-src="images/retreat-banner.mp4" poster="images/retreat-banner-poster.jpg" muted loop playsinline preload="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block"></video>
+  <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#17122E 0%,rgba(14,11,31,0) 30%,rgba(14,11,31,0) 65%,#0E0B1F 100%)"></div>
 </section>
-
-<section style="padding:clamp(80px,11vw,150px) clamp(20px,5vw,64px)">
-  <div style="max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(40px,5vw,64px)">
-    <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(36px,4.6vw,64px);line-height:1.05">Questions</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:clamp(32px,5vw,80px)">
-      <div style="display:flex;flex-direction:column;gap:12px;padding:28px 0;border-top:1px solid rgba(243,239,230,0.12)"><span style="font-family:'Cormorant Garamond',serif;font-size:26px;line-height:1.2">Is this therapy?</span><p style="margin:0;font-size:16px;line-height:1.7;color:#CFC9BD">No therapist, but maybe a cold plunge. MutuAlchemy is an experiential process informed by conflict facilitation, partnership coaching, research on the positive impact of nature, music and art on human connection, embodiment and alchemical principles.</p></div>
-      <div style="display:flex;flex-direction:column;gap:12px;padding:28px 0;border-top:1px solid rgba(243,239,230,0.12)"><span style="font-family:'Cormorant Garamond',serif;font-size:26px;line-height:1.2">Do we all have to attend?</span><p style="margin:0;font-size:16px;line-height:1.7;color:#CFC9BD">Yes. The work happens between you.</p></div>
-      <div style="display:flex;flex-direction:column;gap:12px;padding:28px 0;border-top:1px solid rgba(243,239,230,0.12)"><span style="font-family:'Cormorant Garamond',serif;font-size:26px;line-height:1.2">We're in conflict right now. Can we start?</span><p style="margin:0;font-size:16px;line-height:1.7;color:#CFC9BD">Yes. We can start right away. Book a call with&nbsp;<a href="https://cal.com/simonetorrey/15min">Simone Torrey</a></p></div>
-      <div style="display:flex;flex-direction:column;gap:12px;padding:28px 0;border-top:1px solid rgba(243,239,230,0.12)"><span style="font-family:'Cormorant Garamond',serif;font-size:26px;line-height:1.2">What if we decide to part ways?</span><p style="margin:0;font-size:16px;line-height:1.7;color:#CFC9BD">Conscious completion is a valid outcome. We can help you navigate those conversations.</p></div>
-      <div style="display:flex;flex-direction:column;gap:12px;padding:28px 0;border-top:1px solid rgba(243,239,230,0.12)"><span style="font-family:'Cormorant Garamond',serif;font-size:26px;line-height:1.2">When and where?</span><p style="margin:0;font-size:16px;line-height:1.7;color:#CFC9BD;font-style:italic">February retreat: 19-21. The Bay Area location is shared once your application is accepted.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="mxv" aria-label="Testimonials"><div class="mxv-in"><div class="mxv-top"><div class="mxv-head">In their words</div><div class="mxv-nav"><button type="button" class="mxv-prev" aria-label="Previous testimonials">‹</button><button type="button" class="mxv-next" aria-label="More testimonials">›</button></div></div><div class="mxv-track"><figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">I was struggling to hold a boundary in a long-standing working relationship without making every conversation a confrontation. Simone listened carefully and helped me find words that felt clear without shutting the other person down. I left with a different way to approach those conversations.</blockquote><button type="button" class="mxv-more" hidden>Read more</button><figcaption class="mxv-by"><img src="images/web/Simone.jpg" alt="" loading="lazy"><span><span class="mxv-name">Jess, Co-founder</span><span class="mxv-with">with Simone</span></span></figcaption></figure><figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">I just wanted to say thank you so much for the powerful treatment yesterday. I feel so much lighter today! I can’t thank you enough, you powerful priestess!</blockquote><button type="button" class="mxv-more" hidden>Read more</button><figcaption class="mxv-by"><img src="images/web/j9.jpg" alt="" loading="lazy"><span><span class="mxv-name">S.T.</span><span class="mxv-with">with Janine</span></span></figcaption></figure><figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">You may not realize it, but today was the biggest gift you (Carley) have given me yet! It is the greatest emotional release that I have ever had… I feel like I finally have my own permission to become what I will become.</blockquote><button type="button" class="mxv-more" hidden>Read more</button><figcaption class="mxv-by"><img src="images/Carley.jpeg" alt="" loading="lazy"><span><span class="mxv-name">Co-founder of a nonprofit</span><span class="mxv-with">with Carley</span></span></figcaption></figure><figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">From our first contacts, I felt that Simone and her colleague were the people with whom I could team up and dare something new. So we did. In record time, we embarked on a human-centered design journey. The results were amazing and the effect on the team very positive. The motivation and cohesion of the group increased as colleagues felt genuinely involved in the decision-making process.</blockquote><button type="button" class="mxv-more" hidden>Read more</button><figcaption class="mxv-by"><img src="images/web/Simone.jpg" alt="" loading="lazy"><span><span class="mxv-name">Alain, CEO</span><span class="mxv-with">with Simone</span></span></figcaption></figure></div><div class="mxv-dots" aria-hidden="true"></div></div></section><section style="position:relative;padding:clamp(120px,16vw,220px) clamp(20px,5vw,64px);overflow:hidden">
-  <img src="images/web/retreat-living-room.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
-  <div style="position:absolute;inset:0;background:linear-gradient(180deg,#0C0B09 0%,rgba(12,11,9,0.78) 30%,rgba(12,11,9,0.78) 70%,#0C0B09 100%)"></div>
-  <div style="position:relative;max-width:880px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:32px;text-align:center">
-    <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(40px,5.6vw,80px);line-height:1.02;text-wrap:balance">Strong individual partners. <em style="color:#E9B637">One powerful relationship.</em></h2>
-    <p style="margin:0;max-width:640px;font-size:19px;line-height:1.7;color:#E2DDD2">For co-founders, co-leaders, successor pairs, and strategic project partners ready to invest in the relationship at the center of the work.</p>
-    <p style="margin:0;max-width:640px;font-size:19px;line-height:1.7;color:#E2DDD2">Because your vision does not just need strong leaders. <strong style="color:#F3EFE6;font-weight:500"><br>It needs leaders who know how to lead together.</strong></p>
-    <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:28px;padding-top:12px">
-      <a href="https://tally.so/r/6D2gdA" style="background:#E9B637;color:#0C0B09;padding:20px 40px;border-radius:999px;font-size:16px;font-weight:500;letter-spacing:0.05em" class="mx-btn">Apply Now</a>
-      <a href="https://cal.com/simonetorrey/15min" style="color:#F3EFE6;font-size:15px;letter-spacing:0.04em;border-bottom:1px solid rgba(233,182,55,0.6);padding-bottom:4px">Or book a discovery call</a>
-    </div>
-  </div>
-</section>
-
-<footer style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:36px clamp(20px,5vw,64px);border-top:1px solid rgba(243,239,230,0.08);font-size:14px;color:#A9A397">
-  <span style="font-family:'Cormorant Garamond',serif;font-size:22px;color:#F3EFE6">Mutu<span style="color:#E9B637;font-style:italic">Alchemy</span></span>
-  <a href="mailto:simone@unfoldingflow.co">by Unfoldingflow</a>
-</footer>
-
-</div>
-
-
-
-
-
-<style>
-  .mx-reveal:not(.mx-in) { opacity: 0; transform: translateY(18px); }
-  .mx-reveal { transition: opacity .8s ease, transform .8s ease; transition-delay: var(--mx-delay, 0ms); }
-  @media (prefers-reduced-motion: reduce) { .mx-reveal:not(.mx-in) { opacity: 1; transform: none; } .mx-reveal { transition: none; } }
-</style>
 <script>
 (function () {
-  if (!('IntersectionObserver' in window)) return;
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add('mx-in'); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-  function isGrid(el) { var d = getComputedStyle(el).display; return (d === 'grid' || d === 'inline-grid') && el.children.length > 1; }
-  function targetsFor(root) {
-    var out = [];
-    Array.prototype.forEach.call(root.children, function (block) {
-      // Section wrapper div: reveal its children. Grids: reveal each cell, staggered.
-      var items = (block.tagName === 'DIV' && !block.matches('header > *')) ? Array.prototype.slice.call(block.children) : [block];
-      items.forEach(function (it) {
-        if (isGrid(it)) out.push.apply(out, Array.prototype.slice.call(it.children)); else out.push(it);
-      });
-    });
-    return out;
-  }
-  function setup() {
-    document.querySelectorAll('header, section').forEach(function (root) {
-      if (root.dataset.mxReveal) return;
-      if (root.closest('nav')) return;
-      root.dataset.mxReveal = '1';
-      var last = null, i = 0;
-      targetsFor(root).forEach(function (el) {
-        if (el.dataset.mxSkip !== undefined || getComputedStyle(el).position === 'absolute' || getComputedStyle(el).position === 'fixed') return;
-        i = el.parentNode === last ? i + 1 : 0; last = el.parentNode;
-        el.style.setProperty('--mx-delay', Math.min(i, 5) * 90 + 'ms');
-        el.classList.add('mx-reveal');
-        io.observe(el);
-      });
-    });
-  }
-  // Backstop for the observer: reveal anything that is on screen (or above it).
-  var pending = false;
-  function sweep() {
-    pending = false;
-    var h = window.innerHeight || document.documentElement.clientHeight;
-    document.querySelectorAll('.mx-reveal:not(.mx-in)').forEach(function (el) {
-      var r = el.getBoundingClientRect();
-      if (r.top < h - 40 && (r.bottom > 0 || r.top < 0)) { el.classList.add('mx-in'); io.unobserve(el); }
-    });
-  }
-  function schedule() { if (!pending) { pending = true; requestAnimationFrame(sweep); } }
-  function init() { setup(); requestAnimationFrame(function () { requestAnimationFrame(sweep); }); }
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule);
-  init();
-  window.addEventListener('load', schedule);
-})();
-</script>
-
-<script>
-(function () {
+  var video = document.querySelector('video[data-mx-autoplay]');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!video || reduce) return;
   var loaded = false;
-  // Fetch and play: runs once, on the first scroll (or if the banner is already near the screen).
   function load() {
-    if (loaded || reduce) return; // reduced motion: never fetch, the poster frame stays
+    if (loaded) return;
     loaded = true;
     window.removeEventListener('scroll', load);
-    document.querySelectorAll('video[data-mx-autoplay]').forEach(function (v) {
-      v.muted = true; v.defaultMuted = true; v.playsInline = true; v.loop = true;
-      if (v.dataset.src && !v.getAttribute('src')) { v.src = v.dataset.src; v.preload = 'auto'; }
-      var p = v.play(); if (p && p.catch) p.catch(function () {});
-    });
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.loop = true;
+    video.src = video.dataset.src;
+    video.preload = 'auto';
+    var play = video.play();
+    if (play && play.catch) play.catch(function () {});
   }
   function init() {
-    if (loaded || reduce) return;
-    var v = document.querySelector('video[data-mx-autoplay]');
-    if (!v) return;
-    // Opened already scrolled down (e.g. a #link or reload), or the banner is visible without scrolling: start right away.
-    if (window.scrollY > 0 || v.getBoundingClientRect().top < window.innerHeight) load();
+    if (window.scrollY > 0 || video.getBoundingClientRect().top < window.innerHeight) load();
   }
   window.addEventListener('scroll', load, { passive: true });
   if (document.readyState === 'complete') init(); else window.addEventListener('load', init);
@@ -808,195 +224,165 @@ a:hover{color:#F6D274}
 })();
 </script>
 
-<style>
-  @media (max-width: 640px) {
-    .mx-trio { grid-column: 1 / -1 !important; grid-row: span 3 !important; }
-    .mx-rooms { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-auto-rows: 200px !important; }
-    .mx-rooms > :first-child { grid-column: 1 / -1; }
-    .mx-team { height: 640px !important; }
-  }
-</style>
+<!-- WHO -->
+<section class="sec" style="padding-top:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px">
+  <div class="card" style="background:#17122E;padding:clamp(24px,3.5vw,40px)">
+    <h2 class="h2" style="font-size:clamp(30px,3.4vw,40px);margin-bottom:22px">Who this is for</h2>
+    <p class="body" style="margin:0 0 18px">The Co-Leadership Lab is for co-founders and co-leaders who:</p>
+    <div style="display:grid;gap:12px;font-size:18px">
+      <div style="display:flex;gap:12px"><span style="color:#FF6B4A;font-family:'JetBrains Mono',monospace">+</span>are building something that matters</div>
+      <div style="display:flex;gap:12px"><span style="color:#FF6B4A;font-family:'JetBrains Mono',monospace">+</span>feel the partnership entering a new chapter</div>
+      <div style="display:flex;gap:12px"><span style="color:#FF6B4A;font-family:'JetBrains Mono',monospace">+</span>are experiencing recurring tension, misalignment, or decision drag</div>
+      <div style="display:flex;gap:12px"><span style="color:#FF6B4A;font-family:'JetBrains Mono',monospace">+</span>want to address conflict before it becomes destructive</div>
+      <div style="display:flex;gap:12px"><span style="color:#FF6B4A;font-family:'JetBrains Mono',monospace">+</span>know the relationship needs more than another tactical meeting</div>
+      <div style="display:flex;gap:12px"><span style="color:#FF6B4A;font-family:'JetBrains Mono',monospace">+</span>are open to practical structure and transformational depth</div>
+      <div style="display:flex;gap:12px"><span style="color:#FF6B4A;font-family:'JetBrains Mono',monospace">+</span>are willing to look honestly at their own patterns</div>
+      <div style="display:flex;gap:12px"><span style="color:#FF6B4A;font-family:'JetBrains Mono',monospace">+</span>want to lead from clarity, repair, creativity, and trust</div>
+      <div style="display:flex;gap:12px"><span style="color:#FF6B4A;font-family:'JetBrains Mono',monospace">+</span>believe business can be rigorous and deeply human</div>
+    </div>
+    <p style="margin:24px 0 0;color:#F2C14E;font-family:Fraunces,serif;font-style:italic;font-size:21px;line-height:1.4">For leaders who are not afraid to look at the dark, tell the truth, and build something stronger from what they find.</p>
+  </div>
+  <div class="card" style="background:#0E0B1F;border:1px solid rgba(244,239,230,0.14);padding:clamp(24px,3.5vw,40px)">
+    <h2 class="h2" style="font-size:clamp(30px,3.4vw,40px);margin-bottom:22px">Who this is not for</h2>
+    <div style="display:grid;gap:12px;font-size:18px;color:#B9B2C9">
+      <div style="display:flex;gap:12px"><span style="color:#FF6B4A;font-family:'JetBrains Mono',monospace">×</span>co-founders who want to outsource responsibility for the relationship</div>
+      <div style="display:flex;gap:12px"><span style="color:#FF6B4A;font-family:'JetBrains Mono',monospace">×</span>leaders looking for someone to declare a winner and loser</div>
+      <div style="display:flex;gap:12px"><span style="color:#FF6B4A;font-family:'JetBrains Mono',monospace">×</span>teams who want surface-level communication tips while avoiding the real pattern</div>
+      <div style="display:flex;gap:12px"><span style="color:#FF6B4A;font-family:'JetBrains Mono',monospace">×</span>people unwilling to be honest, self-reflective, or relationally accountable</div>
+      <div style="display:flex;gap:12px"><span style="color:#FF6B4A;font-family:'JetBrains Mono',monospace">×</span>anyone looking for a generic one-size-fits-all workshop</div>
+    </div>
+    <p class="body" style="margin:24px 0 0">This is a customized, high-touch experience for co-leaders who are ready to upgrade the partnership at the center of the business.</p>
+  </div>
+</section>
 
-<a class="mx-fab" href="https://tally.so/r/6D2gdA" aria-label="Apply now">Apply now</a>
-<style>
-  .mx-fab { display: none; }
-  @media (max-width: 640px) {
-    nav a[href*="tally.so"] { display: none !important; }
-    nav { gap: 12px !important; }
-    nav > a:first-child { font-size: 22px !important; white-space: nowrap; }
-    nav > div { gap: 14px !important; font-size: 13px !important; letter-spacing: 0.03em !important; }
-    nav > div a { white-space: nowrap; }
-    .mx-fab {
-      display: block; position: fixed; z-index: 60; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-      transform: translate(0, 0); padding: 11px 22px; border-radius: 999px;
-      background: #E9B637; color: #0C0B09; font-family: 'Jost', sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0.05em;
-      text-decoration: none; white-space: nowrap; box-shadow: 0 8px 28px rgba(0,0,0,0.5);
-      transition: opacity .3s ease, transform .3s ease;
-    }
-    .mx-fab.mx-hide { opacity: 0; transform: translate(0, 24px); pointer-events: none; }
-    body { padding-bottom: 72px; }
-  }
-</style>
-<script>
-(function () {
-  var fab = document.querySelector('.mx-fab');
-  if (!fab || !('IntersectionObserver' in window)) return;
-  fab.classList.add('mx-hide');
-  var onScreen = new Set();
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) onScreen.add(e.target); else onScreen.delete(e.target); });
-    fab.classList.toggle('mx-hide', onScreen.size > 0);
-  });
-  function watch() {
-    document.querySelectorAll('a[href*="tally.so"]').forEach(function (a) {
-      if (a === fab || a.closest('nav') || a.dataset.mxWatched) return;
-      a.dataset.mxWatched = '1'; io.observe(a);
-    });
-  }
-  if (document.readyState === 'complete') watch(); else window.addEventListener('load', watch);
-  setTimeout(watch, 600);
-})();
-</script>
+<!-- TEAM -->
+<section style="padding:clamp(64px,9vw,110px) clamp(20px,5.6vw,72px);background:#17122E;box-sizing:border-box">
+  <div style="max-width:1136px;margin:0 auto">
+    <div class="eyebrow" style="color:#FF6B4A">// meet the team</div>
+    <h2 class="h2">A force field for positive change.</h2>
+    <p class="body" style="max-width:860px;margin:0 0 16px">Our collective experience spans conflict mediation, transformational facilitation, co-founder support, men’s work, startup leadership, coaching, software engineering, sound healing, Zen practice, energy work, nervous system awareness, and creative ritual.</p>
+    <p class="body" style="max-width:860px;margin:0 0 clamp(40px,6vw,60px)">We are not here to flatten your partnership into a generic framework. We are here to help you see the pattern, work with the truth, and alchemize the tension into a more conscious way of leading together.</p>
+    <div class="grid" style="gap:28px">
+      <div class="card" style="background:#0E0B1F">
+        <img src="images/web/Simone.jpg" alt="Portrait of Simone Torrey" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block">
+        <div style="padding:clamp(22px,3vw,28px)">
+          <h3 class="h3" style="margin:0 0 4px">Simone Torrey</h3>
+          <div class="fine" style="color:#FF6B4A;font-size:14px;margin-bottom:16px">CO-FOUNDER · CONFLICT MEDIATOR</div>
+          <p class="body" style="font-size:17px;margin:0 0 12px">Simone Torrey has co-founded and co-led multiple businesses and brings two decades of experience in leadership support and conflict transformation. She holds an MA in Leadership from Saint Mary’s and is certified as a conflict mediator and integral facilitator. Her specialty is tricky conflict, the kind most people avoid, oversimplify, or wait too long to address.</p>
+          <p class="body" style="font-size:17px;margin:0 0 12px">She has mediated co-founder disputes and sexual harassment cases, and her clients have included the European Commission, the World Bank, UC Berkeley, Burning Man, Homeboy Industries, and startups including The Go Game and ProAgni.</p>
+          <p class="body" style="font-size:17px;margin:0">Simone creates spaces where every perspective matters and disagreement becomes a doorway to deeper truth. Her work draws on alchemical principles, ritual, embodiment, neuroscience, meditation, and the natural rhythms of beginnings, thresholds, endings, and renewal.</p>
+        </div>
+      </div>
+      <div class="card" style="background:#0E0B1F">
+        <img src="images/Carley.jpeg" alt="Portrait of Dr. Carley Corrado" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block">
+        <div style="padding:clamp(22px,3vw,28px)">
+          <h3 class="h3" style="margin:0 0 4px">Dr. Carley Corrado</h3>
+          <div class="fine" style="color:#FF6B4A;font-size:14px;margin-bottom:16px">CHEMIST · ENLIVEN APPROACH</div>
+          <p class="body" style="font-size:17px;margin:0 0 12px">Dr. Carley Corrado holds a PhD in chemistry, completed postdoctoral research in physics, and spent her career in renewable energy, including research that launched a startup developing plant-optimized solar technology for greenhouses.</p>
+          <p class="body" style="font-size:17px;margin:0 0 12px">After experiencing burnout culture while building a startup alongside experts at NASA, Stanford, and Berkeley Lab, Carley turned toward transformational leadership and a new way of working.</p>
+          <p class="body" style="font-size:17px;margin:0">She created the Enliven Approach, which brings together strategic execution, intention, embodied practice, and receptivity to a greater intelligence. Carley bridges science and soul, helping leaders move with both rigor and aliveness.</p>
+        </div>
+      </div>
+      <div class="card" style="background:#0E0B1F">
+        <img src="images/web/Dave.jpg" alt="Portrait of Dave Klaus" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block">
+        <div style="padding:clamp(22px,3vw,28px)">
+          <h3 class="h3" style="margin:0 0 4px">Dave Klaus</h3>
+          <div class="fine" style="color:#FF6B4A;font-size:14px;margin-bottom:16px">LIFE COACH · ZEN PRIEST</div>
+          <p class="body" style="font-size:17px;margin:0 0 12px">Dave is a life coach, consultant, and Zen priest. He retired in 2022 after twenty-six years as a criminal trial lawyer with the Alameda County Public Defender, following two years as an appellate lawyer with the Ohio Public Defender. He coaches public defenders and others navigating burnout, anxiety, and secondary trauma.</p>
+          <p class="body" style="font-size:17px;margin:0 0 12px">Dave is an ordained Zen priest, a certified Mondo Zen facilitator, holds a master’s degree in Marriage and Family Therapy, is a Level One Practitioner in Internal Family Systems, and is a Certified CoLeader with the ManKind Project.</p>
+          <p class="body" style="font-size:17px;margin:0">He brings depth, steadiness, and the capacity to sit with what is hard without rushing past it.</p>
+        </div>
+      </div>
+      <div class="card" style="background:#0E0B1F">
+        <img src="images/Shawn.jpg" alt="Portrait of Shawn Tuttle" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block">
+        <div style="padding:clamp(22px,3vw,28px)">
+          <h3 class="h3" style="margin:0 0 4px">Shawn Tuttle</h3>
+          <div class="fine" style="color:#FF6B4A;font-size:14px;margin-bottom:16px">TRANSITION COACH · FORMER ENGINEER</div>
+          <p class="body" style="font-size:17px;margin:0 0 12px">Shawn is a transition coach with a background in software engineering, technical mentoring, and entrepreneurship. She spent eight years in software engineering at GetWellNetwork, guiding developers through pairing, code reviews, and one-to-one mentoring. She previously founded Natural Professional, coaching creative women entrepreneurs in mindful productivity, and is the author of <em>50 Ways to Kick Ass without Kicking Your Own Ass.</em></p>
+          <p class="body" style="font-size:17px;margin:0 0 12px">At 41, she became a digital nomad, learning through experimentation rather than waiting for certainty. That lived experience shapes how she supports founders in motion, transition, and reinvention.</p>
+          <p class="body" style="font-size:17px;margin:0">Shawn helps people navigate complexity and change, recognize their patterns, and find approaches that actually fit them rather than forcing a prescribed solution.</p>
+        </div>
+      </div>
+      <div class="card" style="background:#0E0B1F">
+        <img src="images/web/j9.jpg" alt="Portrait of Janine Cook, j9 the Angel" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block">
+        <div style="padding:clamp(22px,3vw,28px)">
+          <h3 class="h3" style="margin:0 0 4px">Janine Cook, j9 the Angel</h3>
+          <div class="fine" style="color:#FF6B4A;font-size:14px;margin-bottom:16px">VOCAL ALCHEMIST · SOUND &amp; ENERGY HEALER · DJ</div>
+          <p class="body" style="font-size:17px;margin:0 0 12px">Janine weaves music, voice, and embodied healing into transformational experiences. With decades in the beauty and healing arts and years as a Bay Area DJ, she understands frequency as a pathway to connection, expression, and repair.</p>
+          <p class="body" style="font-size:17px;margin:0 0 12px">Through vocal toning, song, breathwork, meditation, sound healing, and somatic exploration, she helps people reconnect with their bodies and their authentic voice. Her studies in Reiki, Egyptian Sekhem, Conscious Healing, and sound healing bridge ancient traditions with creative, embodied practice.</p>
+          <p class="body" style="font-size:17px;margin:0">Janine brings the energetic dimension of the work into the room, the part that helps people soften, open, express, and remember what words alone cannot reach.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<style>
-  .mxv { padding: clamp(44px, 6vw, 72px) 0; overflow: hidden;
-    background: radial-gradient(120% 140% at 50% 0%, rgba(233,182,55,0.08), rgba(233,182,55,0) 60%), #16130E;
-    border-top: 1px solid rgba(233,182,55,0.22); border-bottom: 1px solid rgba(233,182,55,0.22); }
-  .mxv-in { max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 64px); display: flex; flex-direction: column; gap: clamp(18px, 2.2vw, 26px); }
-  .mxv-head { display: flex; align-items: center; gap: 14px; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #E9B637; }
-  .mxv-head::before { content: ""; width: 28px; height: 1px; background: #E9B637; }
-  .mxv-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .mxv-nav { display: none; gap: 8px; } .js .mxv-nav { display: flex; }
-  .mxv-nav[hidden] { display: none; }
-  .mxv-nav button { width: 38px; height: 38px; border-radius: 50%; cursor: pointer; padding: 0 0 3px;
-    background: transparent; border: 1px solid rgba(233,182,55,0.45); color: #E9B637;
-    font-family: 'Cormorant Garamond', serif; font-size: 26px; line-height: 1; transition: background .2s, opacity .2s; }
-  .mxv-nav button:hover:not(:disabled) { background: rgba(233,182,55,0.12); }
-  .mxv-nav button:disabled { opacity: 0.3; cursor: default; }
-  /* Desktop: 3 cards visible, the rest scroll sideways (arrows, trackpad or drag). */
-  .mxv-track { --gap: 24px; position: relative; display: grid; grid-auto-flow: column;
-    grid-auto-columns: calc((100% - 2 * var(--gap)) / 3); gap: var(--gap); align-items: stretch;
-    overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
-  .mxv-track::-webkit-scrollbar { display: none; }
-  .mxv-track > .mxv-card { scroll-snap-align: start; }
-  .mxv-card { margin: 0; display: flex; flex-direction: column; gap: 14px; padding: 26px 24px 22px;
-    border: 1px solid rgba(233,182,55,0.22); border-radius: 6px; background: rgba(12,11,9,0.55); }
-  .mxv-mark { font-family: 'Cormorant Garamond', serif; font-size: 64px; line-height: 0.75; height: 30px; color: #E9B637; opacity: 0.6; }
-  .mxv-q { margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400;
-    font-size: clamp(19px, 1.55vw, 21px); line-height: 1.45; color: #EDE8DD; flex: none; }
-  .js .mxv-q { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; overflow: hidden; flex: none; }
-  .js .mxv-card.open .mxv-q { display: block; -webkit-line-clamp: unset; }
-  .js .mxv-card:not(.open) .mxv-q br { display: none; }
-  .mxv-more { align-self: flex-start; background: none; border: 0; padding: 0 0 2px; cursor: pointer;
-    font: inherit; font-size: 13px; letter-spacing: 0.06em; color: #E9B637; border-bottom: 1px solid rgba(233,182,55,0.5); }
-  .mxv-more[hidden] { display: none; }
-  .mxv-by { margin: auto 0 0; padding-top: 16px; border-top: 1px solid rgba(243,239,230,0.08); display: flex; align-items: center; gap: 12px; }
-  .mxv-by img { width: 34px; height: 34px; flex: none; border-radius: 50%; object-fit: cover; border: 1px solid rgba(233,182,55,0.45); }
-  .mxv-by > span { display: flex; flex-direction: column; gap: 2px; }
-  .mxv-name { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #E9B637; line-height: 1.45; }
-  .mxv-with { font-size: 13px; color: #A9A397; line-height: 1.4; }
-  .mxv-dots { display: flex; justify-content: center; gap: 8px; min-height: 6px; }
-  .mxv-dots span { width: 6px; height: 6px; border-radius: 3px; background: rgba(233,182,55,0.3); transition: width .25s, background .25s; }
-  .mxv-dots span.on { width: 18px; background: #E9B637; }
-  @media (max-width: 760px) {
-    /* Phones: one card at a time with the next peeking in; swipe instead of arrows. */
-    .mxv-track { --gap: 12px; grid-auto-columns: 86%;
-      margin: 0 calc(-1 * clamp(20px, 5vw, 64px)); padding: 2px clamp(20px, 5vw, 64px); scroll-padding: 0 clamp(20px, 5vw, 64px);
-      -webkit-overflow-scrolling: touch; }
-    .mxv-nav { display: none !important; }
-    .js .mxv-q { -webkit-line-clamp: 6; }
-  }
-</style>
-<script>
-(function () {
-  function init() {
-    document.querySelectorAll('.mxv').forEach(function (s) {
-      if (s.dataset.mxv) return; s.dataset.mxv = '1';
-      s.querySelectorAll('.mxv-card').forEach(function (c) {
-        var b = c.querySelector('.mxv-more');
-        b.addEventListener('click', function () { var o = c.classList.toggle('open'); b.textContent = o ? 'Show less' : 'Read more'; });
-      });
-      var track = s.querySelector('.mxv-track');
-      s.querySelector('.mxv-prev').addEventListener('click', function () { track.scrollBy({ left: -step(track), behavior: 'smooth' }); });
-      s.querySelector('.mxv-next').addEventListener('click', function () { track.scrollBy({ left: step(track), behavior: 'smooth' }); });
-      track.addEventListener('scroll', function () { sync(s); }, { passive: true });
-      layout(s);
-    });
-  }
-  // Distance from one card to the next.
-  function step(track) { var c = track.children; return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : track.clientWidth; }
-  // One dot per scroll position (cards that can sit first in view), rebuilt when the width changes.
-  function layout(s) {
-    var track = s.querySelector('.mxv-track'), n = track.children.length, st = step(track);
-    var perView = Math.max(1, Math.round((track.clientWidth + 1) / st));
-    var stops = Math.max(1, n - perView + 1), dots = s.querySelector('.mxv-dots');
-    if (dots.children.length !== stops) dots.innerHTML = stops > 1 ? new Array(stops + 1).join('<span></span>') : '';
-    s.querySelector('.mxv-nav').hidden = stops <= 1;
-    sync(s);
-  }
-  function sync(s) {
-    var track = s.querySelector('.mxv-track'), dots = s.querySelectorAll('.mxv-dots span');
-    var i = Math.round(track.scrollLeft / step(track));
-    dots.forEach(function (d, k) { d.classList.toggle('on', k === Math.min(i, dots.length - 1)); });
-    s.querySelector('.mxv-prev').disabled = track.scrollLeft <= 2;
-    s.querySelector('.mxv-next').disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
-  }
-  // "Read more" only on quotes that are actually cut off. Re-checked once fonts load and on resize,
-  // because the clamp depends on the final font and width.
-  function checkClamp() {
-    document.querySelectorAll('.mxv-card').forEach(function (c) {
-      if (c.classList.contains('open')) return;
-      var q = c.querySelector('.mxv-q'), b = c.querySelector('.mxv-more');
-      b.hidden = !(q.scrollHeight > q.clientHeight + 2);
-    });
-  }
-  function boot() { init(); checkClamp(); }
-  if (document.readyState === 'complete') boot(); else window.addEventListener('load', boot);
-  setTimeout(boot, 700);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(checkClamp, 50); });
-  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () {
-    checkClamp(); document.querySelectorAll('.mxv[data-mxv]').forEach(layout);
-  }, 150); });
-})();
-</script>
+<!-- TESTIMONIALS -->
+<section class="sec">
+  <div class="eyebrow" style="color:#3DDBC4">// field notes from past cohorts</div>
+  <h2 class="h2" style="max-width:960px">The results are felt in the room, in the partnership, and in the way people lead.</h2>
+  <div class="grid" style="gap:20px">
+    <div class="card" style="border-radius:24px;padding:30px"><div style="font-family:Fraunces,serif;font-size:58px;line-height:.6;color:#F2C14E" aria-hidden="true">“</div><p style="font-size:18px;margin:12px 0 18px">Coaching gave us a neutral space to reflect on how we work together and keep growing while staying true to our individual strengths.</p><div class="fine">Shirley &amp; Steve, Co-CEOs</div></div>
+    <div class="card" style="border-radius:24px;padding:30px"><div style="font-family:Fraunces,serif;font-size:58px;line-height:.6;color:#F2C14E" aria-hidden="true">“</div><p style="font-size:18px;margin:12px 0 18px">She helped us step back, work through decisions together, and distinguish what was urgent from what could wait. That gave us a steadier way to lead.</p><div class="fine">Kylie, Eric &amp; Jeremy, Co-Leaders</div></div>
+    <div class="card" style="border-radius:24px;padding:30px"><div style="font-family:Fraunces,serif;font-size:58px;line-height:.6;color:#F2C14E" aria-hidden="true">“</div><p style="font-size:18px;margin:12px 0 18px">Simone helped me find words that felt clear without shutting the other person down. I left with a different way to approach those conversations.</p><div class="fine">Jess, Co-founder</div></div>
+    <div class="card" style="border-radius:24px;padding:30px"><div style="font-family:Fraunces,serif;font-size:58px;line-height:.6;color:#F2C14E" aria-hidden="true">“</div><p style="font-size:18px;margin:12px 0 18px">Carley’s work challenged each of us to really think differently about how we come together in the workplace. As a senior leader tasked with transitioning a legacy organization, working with Carley was genuinely transformative.</p><div class="fine">Jess Sands, Non-profit Leadership</div></div>
+    <div class="card" style="border-radius:24px;padding:30px"><div style="font-family:Fraunces,serif;font-size:58px;line-height:.6;color:#F2C14E" aria-hidden="true">“</div><p style="font-size:18px;margin:12px 0 18px">Her energy, creativity, and personal touch were super inspiring for the team. Carley has a friendly style that encourages people to be engaged and give their best.</p><div class="fine">Richard Pieters, CEO of Triplebar</div></div>
+    <div class="card" style="border-radius:24px;padding:30px"><div style="font-family:Fraunces,serif;font-size:58px;line-height:.6;color:#F2C14E" aria-hidden="true">“</div><p style="font-size:18px;margin:12px 0 18px">I felt incredibly grounded, clear, and emotionally regulated. I entered a difficult conversation centered and open, which led to honest sharing and a much-needed resolution.</p><div class="fine">Suzanne Tan</div></div>
+    <div class="card" style="border-radius:24px;padding:30px"><div style="font-family:Fraunces,serif;font-size:58px;line-height:.6;color:#F2C14E" aria-hidden="true">“</div><p style="font-size:18px;margin:12px 0 18px">Carley stood out for her ability to create a genuine inner shift.</p><div class="fine">Jack Childs, Founder, Hockey Mentors CIC</div></div>
+    <div class="card" style="border-radius:24px;padding:30px"><div style="font-family:Fraunces,serif;font-size:58px;line-height:.6;color:#F2C14E" aria-hidden="true">“</div><p style="font-size:18px;margin:12px 0 18px">She held such attuned presence, allowing me to uncover truths I didn’t even have words for before.</p><div class="fine">Dr. P.F., Clinical Psychologist</div></div>
+    <div class="card" style="border-radius:24px;padding:30px"><div style="font-family:Fraunces,serif;font-size:58px;line-height:.6;color:#F2C14E" aria-hidden="true">“</div><p style="font-size:18px;margin:12px 0 18px">I’ve never felt so relaxed as I did with Janine. She creates a nurturing, restorative experience from start to finish.</p><div class="fine">Katherine D.</div></div>
+    <div class="card" style="border-radius:24px;padding:30px"><div style="font-family:Fraunces,serif;font-size:58px;line-height:.6;color:#F2C14E" aria-hidden="true">“</div><p style="font-size:18px;margin:12px 0 18px">Janine holds ancient vocal codes, and they absolutely create and transform sacred space.</p><div class="fine">Dani F.</div></div>
+    <div class="card" style="border-radius:24px;padding:30px"><div style="font-family:Fraunces,serif;font-size:58px;line-height:.6;color:#F2C14E" aria-hidden="true">“</div><p style="font-size:18px;margin:12px 0 18px">I feel so much lighter today.</p><div class="fine">S.T.</div></div>
+  </div>
+</section>
 
-<style>
-  .mx-btn:hover { background: #F6D274 !important; }
-  .mx-team [data-who]:focus-visible { outline: none; }
-  .mx-team [data-who]:focus-visible > :first-child { outline: 2px solid #E9B637; outline-offset: 6px; }
-  .js .mx-bio:not(.on) { display: none !important; }
-  .js .mx-bios.has .mx-bio-hint, html:not(.js) .mx-bio-hint { display: none !important; }
-  html:not(.js) .mx-bios { display: flex; flex-direction: column; gap: 44px; }
-</style>
-<script>
-(function () {
-  var box = document.querySelector('.mx-team'), panel = document.querySelector('.mx-bios');
-  if (!box || !panel) return;
-  var EDGES = {"sc":["simone","carley"],"sj":["simone","janine"],"sd":["simone","dave"],"sh":["simone","shawn"],"cj":["carley","janine"],"cd":["carley","dave"],"ch":["carley","shawn"],"jd":["janine","dave"],"jh":["janine","shawn"],"dh":["dave","shawn"]};
-  var active = null, hovering = null;
-  function render() {
-    var focus = hovering || active;
-    box.querySelectorAll('[data-who]').forEach(function (n) {
-      var k = n.dataset.who, on = hovering === k || (!hovering && active === k), ring = n.firstElementChild;
-      ring.style.borderColor = on ? '#E9B637' : 'rgba(233,182,55,0.35)';
-      ring.style.boxShadow = '0 0 0 6px #0C0B09,0 0 40px ' + (on ? 'rgba(233,182,55,0.35)' : 'rgba(233,182,55,0)');
-      n.setAttribute('aria-pressed', active === k ? 'true' : 'false');
-    });
-    box.querySelectorAll('line[data-e]').forEach(function (l) {
-      var e = EDGES[l.dataset.e];
-      l.setAttribute('stroke-opacity', !focus ? 0.28 : (e.indexOf(focus) >= 0 ? 0.85 : 0.12));
-    });
-    panel.classList.toggle('has', !!active);
-    panel.querySelectorAll('.mx-bio').forEach(function (b) { b.classList.toggle('on', b.dataset.who === active); });
-  }
-  box.querySelectorAll('[data-who]').forEach(function (n) {
-    function pick() { active = hovering = n.dataset.who; render(); }
-    n.addEventListener('mouseenter', pick);
-    n.addEventListener('click', pick);
-    n.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
-  });
-  box.addEventListener('mouseleave', function () { hovering = null; render(); });
-  render();
-})();
-</script>
-</body></html>
+<!-- INVESTMENT -->
+<section id="apply" class="sec" style="padding-top:40px">
+  <div style="background:#FF6B4A;color:#0E0B1F;border-radius:36px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(28px,4vw,48px);align-items:center">
+    <div>
+      <div class="fine" style="color:#0E0B1F;font-weight:700;font-size:15px;margin-bottom:14px">INVESTMENT</div>
+      <div style="font-family:Fraunces,serif;font-weight:700;font-size:clamp(64px,10vw,112px);line-height:.9;letter-spacing:-.03em">$22,222</div>
+      <div style="font-size:21px;margin:14px 0 26px">per co-leadership pair</div>
+      <a href="#apply" class="cta" style="background:#0E0B1F;color:#F4EFE6">Apply now</a>
+    </div>
+    <div style="font-size:18px">
+      <div style="padding:18px 0;border-top:2px solid #0E0B1F"><strong>Pay in full:</strong> $22,222</div>
+      <div style="padding:18px 0;border-top:2px solid #0E0B1F"><strong>Payment plan:</strong> $7,777 deposit + 3 monthly payments of $5,555</div>
+      <div style="padding:18px 0;border-top:2px solid #0E0B1F;border-bottom:2px solid #0E0B1F"><strong>Total payment plan investment:</strong> $24,442</div>
+      <p style="margin:22px 0 0;font-size:17px">The deposit secures your place in the cohort and supports the frontloaded nature of the retreat experience. Applications are required to ensure fit, readiness, and cohort integrity.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" style="max-width:1040px">
+  <div class="eyebrow" style="color:#FF6B4A">// questions</div>
+  <details style="border-top:1px solid rgba(244,239,230,0.14);padding:24px 0"><summary style="cursor:pointer;font-family:Fraunces,serif;font-size:clamp(20px,2.4vw,26px);display:flex;justify-content:space-between;gap:20px">Is this therapy? <span class="faq-icon" style="font-family:'JetBrains Mono',monospace;color:#FF6B4A;transition:transform .2s">+</span></summary><p class="body" style="margin:14px 0 0">No therapist, but maybe a cold plunge. MutuAlchemy is an experiential process informed by conflict facilitation, partnership coaching, research on the positive impact of nature, music and art on human connection, embodiment and alchemical principles.</p></details>
+  <details style="border-top:1px solid rgba(244,239,230,0.14);padding:24px 0"><summary style="cursor:pointer;font-family:Fraunces,serif;font-size:clamp(20px,2.4vw,26px);display:flex;justify-content:space-between;gap:20px">Do we all have to attend? <span class="faq-icon" style="font-family:'JetBrains Mono',monospace;color:#FF6B4A;transition:transform .2s">+</span></summary><p class="body" style="margin:14px 0 0">Yes. The work happens between you.</p></details>
+  <details style="border-top:1px solid rgba(244,239,230,0.14);padding:24px 0"><summary style="cursor:pointer;font-family:Fraunces,serif;font-size:clamp(20px,2.4vw,26px);display:flex;justify-content:space-between;gap:20px">We’re in conflict right now. Can we start? <span class="faq-icon" style="font-family:'JetBrains Mono',monospace;color:#FF6B4A;transition:transform .2s">+</span></summary><p class="body" style="margin:14px 0 0">Yes. We can start right away. Email <a href="mailto:simone@unfoldingflow.co" style="color:#F2C14E">Simone Torrey</a>.</p></details>
+  <details style="border-top:1px solid rgba(244,239,230,0.14);padding:24px 0"><summary style="cursor:pointer;font-family:Fraunces,serif;font-size:clamp(20px,2.4vw,26px);display:flex;justify-content:space-between;gap:20px">What if we decide to part ways? <span class="faq-icon" style="font-family:'JetBrains Mono',monospace;color:#FF6B4A;transition:transform .2s">+</span></summary><p class="body" style="margin:14px 0 0">Conscious completion is a valid outcome. We can help you navigate those conversations.</p></details>
+  <details style="border-top:1px solid rgba(244,239,230,0.14);border-bottom:1px solid rgba(244,239,230,0.14);padding:24px 0"><summary style="cursor:pointer;font-family:Fraunces,serif;font-size:clamp(20px,2.4vw,26px);display:flex;justify-content:space-between;gap:20px">When and where? <span class="faq-icon" style="font-family:'JetBrains Mono',monospace;color:#FF6B4A;transition:transform .2s">+</span></summary><p class="body" style="margin:14px 0 0">February retreat: 19–21. The Bay Area location is shared once your application is accepted.</p></details>
+</section>
+
+<!-- CLOSING -->
+<section style="position:relative;overflow:hidden;min-height:560px;display:flex;align-items:center;box-sizing:border-box">
+  <img src="images/web/two-chairs-new-pov.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+  <div style="position:absolute;inset:0;background:rgba(14,11,31,0.72)"></div>
+  <div style="position:relative;max-width:1000px;margin:0 auto;padding:clamp(64px,9vw,100px) clamp(20px,5.6vw,72px);text-align:center;box-sizing:border-box">
+    <h2 style="font-family:Fraunces,serif;font-weight:700;font-size:clamp(36px,6vw,72px);line-height:1.04;letter-spacing:-.02em;margin:0 0 26px">Strong individual partners. <em style="color:#FF6B4A;font-weight:400">One powerful relationship.</em></h2>
+    <p class="lead" style="max-width:720px;margin:0 auto 14px">For co-founders, co-leaders, successor pairs, and strategic project partners ready to invest in the relationship at the center of the work.</p>
+    <p class="lead" style="max-width:720px;margin:0 auto 40px">Because your vision does not just need strong leaders. <strong>It needs leaders who know how to lead together.</strong></p>
+    <a href="#apply" class="cta" style="font-size:19px;padding:20px 36px;background:#FF6B4A;color:#0E0B1F">Apply now</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="sec" style="padding-top:40px;padding-bottom:40px;border-top:1px solid rgba(244,239,230,0.14);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px">
+  <span style="font-family:Fraunces,serif;font-style:italic;font-size:20px;color:#F4EFE6">MutuAlchemy · The Co-Leadership Lab</span>
+  <span class="fine">Strict confidentiality · All co-leaders attend · Limited to 10 vetted co-founders per cohort</span>
+</footer>
+
+</div>
+
+</body>
+</html>
