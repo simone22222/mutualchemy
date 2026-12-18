@@ -21,9 +21,19 @@ details[open] .faq-icon{transform:rotate(45deg)}
 .lead{font-size:clamp(18px,2vw,22px);line-height:1.5;margin:0}
 .fine{font-family:'JetBrains Mono',monospace;font-size:14px;color:#B9B2C9;line-height:1.5}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(16px,2.4vw,28px)}
+.expect-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){.expect-grid{grid-template-columns:1fr}}
 .card{background:#17122E;border-radius:28px;overflow:hidden}
 .cta{display:inline-block;font-weight:700;font-size:18px;padding:18px 32px;border-radius:999px;text-decoration:none}
 .getyou{font-size:17px;line-height:1.6;margin:0}
+.mxv-card{min-width:0;margin:0;display:flex;flex-direction:column;gap:14px;padding:26px 24px 22px;border:1px solid rgba(244,239,230,.14);border-radius:6px;background:#0E0B1F}
+.mxv-mark{height:30px;font-family:Fraunces,serif;font-size:64px;line-height:.75;color:#F2C14E;opacity:.7}
+.mxv-q{flex:1;margin:0;font-family:Fraunces,serif;font-size:20px;font-style:italic;font-weight:400;line-height:1.45;color:#F4EFE6}
+.mxv-by{display:flex;align-items:center;gap:12px;margin:auto 0 0;padding-top:16px;border-top:1px solid rgba(244,239,230,.1)}
+.mxv-by img{width:36px;height:36px;flex:none;border:1px solid rgba(242,193,78,.5);border-radius:50%;object-fit:cover}
+.mxv-by>span{display:flex;min-width:0;flex-direction:column;gap:2px}
+.mxv-name{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#F2C14E;line-height:1.45}
+.mxv-with{font-size:13px;color:#B9B2C9;line-height:1.4}
 </style>
 
 
@@ -36,7 +46,7 @@ details[open] .faq-icon{transform:rotate(45deg)}
     <span style="font-family:Fraunces,serif;font-style:italic;font-weight:600;font-size:26px">MutuAlchemy</span>
     <span style="font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.12em;color:#B9B2C9;text-transform:uppercase">The Co-Leadership Lab</span>
   </div>
-  <a href="#apply" class="cta" style="font-size:16px;padding:12px 22px;background:#FF6B4A;color:#0E0B1F">Apply now</a>
+  <a href="https://tally.so/r/6D2gdA" class="cta" style="font-size:16px;padding:12px 22px;background:#FF6B4A;color:#0E0B1F">Apply now</a>
 </nav>
 
 <!-- HERO -->
@@ -47,11 +57,16 @@ details[open] .faq-icon{transform:rotate(45deg)}
     <p class="fine" style="color:#3DDBC4;font-size:16px;margin:0 0 10px">Next Bay Area retreat: February 19–21, 2027</p>
     <p class="body" style="margin:0 0 6px">Strict confidentiality. All co-leaders attend.</p>
     <p class="body" style="margin:0 0 36px">Limited to 10 vetted co-founders per cohort.</p>
-    <a href="#apply" class="cta" style="font-size:19px;padding:20px 34px;background:#FF6B4A;color:#0E0B1F;box-shadow:0 0 0 6px rgba(255,107,74,0.18)">Apply now</a>
+    <a href="https://tally.so/r/6D2gdA" class="cta" style="font-size:19px;padding:20px 34px;background:#FF6B4A;color:#0E0B1F;box-shadow:0 0 0 6px rgba(255,107,74,0.18)">Apply now</a>
   </div>
   <div style="position:relative">
     <img src="images/web/cofounders-in-retreat.jpg" alt="Retreat guests relaxing together in a sunlit living room with wood ceilings and forest views" style="width:100%;aspect-ratio:4/5;object-fit:cover;object-position:42% 50%;border-radius:200px 200px 28px 28px;display:block">
-    <svg viewBox="0 0 300 300" aria-hidden="true" style="position:absolute;width:40%;left:-4%;bottom:-6%;background:#0E0B1F;border-radius:50%;padding:10px"><circle cx="150" cy="150" r="136" fill="none" stroke="#F2C14E" stroke-width="1.5" stroke-dasharray="4 8"></circle><path d="M150,150 C120,100 60,100 60,150 C60,200 120,200 150,150" fill="none" stroke="#FF6B4A" stroke-width="5" stroke-linecap="round"></path><path d="M150,150 C180,100 240,100 240,150 C240,200 180,200 150,150" fill="none" stroke="#3DDBC4" stroke-width="5" stroke-linecap="round"></path><polygon points="150,70 218,198 82,198" fill="none" stroke="#F2C14E" stroke-width="3.5" stroke-linejoin="round"></polygon></svg>
+    <svg viewBox="0 0 300 300" aria-hidden="true" style="position:absolute;width:40%;left:-4%;bottom:-6%;background:#0E0B1F;border-radius:50%;padding:10px">
+      <circle cx="150" cy="150" r="140" fill="none" stroke="#F2C14E" stroke-width="3"></circle>
+      <polygon points="150,10 271,220 29,220" fill="none" stroke="#FF6B4A" stroke-width="3.5" stroke-linejoin="round"></polygon>
+      <rect x="94" y="108" width="112" height="112" fill="none" stroke="#3DDBC4" stroke-width="3.5"></rect>
+      <circle cx="150" cy="164" r="53" fill="none" stroke="#F2C14E" stroke-width="3"></circle>
+    </svg>
   </div>
 </section>
 
@@ -75,7 +90,7 @@ details[open] .faq-icon{transform:rotate(45deg)}
     <div style="padding:16px 0;border-top:1px solid rgba(244,239,230,0.1);display:flex;gap:14px"><span style="color:#FF6B4A;font-size:15px">ERR</span><span style="font-family:Fraunces,serif;font-size:clamp(19px,2.2vw,24px);line-height:1.3;color:#F4EFE6">The same decision keeps looping.</span></div>
     <div style="padding:16px 0;border-top:1px solid rgba(244,239,230,0.1);display:flex;gap:14px"><span style="color:#FF6B4A;font-size:15px">ERR</span><span style="font-family:Fraunces,serif;font-size:clamp(19px,2.2vw,24px);line-height:1.3;color:#F4EFE6">Resentment starts leaking into meetings.</span></div>
     <div style="padding:16px 0;border-top:1px solid rgba(244,239,230,0.1);display:flex;gap:14px"><span style="color:#FF6B4A;font-size:15px">ERR</span><span style="font-family:Fraunces,serif;font-size:clamp(19px,2.2vw,24px);line-height:1.3;color:#F4EFE6">One person feels unheard and the other feels blamed.</span></div>
-    <div style="padding:16px 0;border-top:1px solid rgba(244,239,230,0.1);display:flex;gap:14px"><span style="color:#FF6B4A;font-size:15px">ERR</span><span style="font-family:Fraunces,serif;font-size:clamp(19px,2.2vw,24px);line-height:1.3;color:#F4EFE6">Until conflict becomes the thing everyone is managing around, but no one is metabolizing.</span></div>
+    <div style="padding:16px 0;border-top:1px solid rgba(244,239,230,0.1);display:flex;gap:14px"><span style="color:#FF6B4A;font-size:15px">ERR</span><span style="font-family:Fraunces,serif;font-size:clamp(19px,2.2vw,24px);line-height:1.3;color:#F4EFE6">Conflict becomes the thing everyone is managing around, but no one is metabolizing.</span></div>
   </div>
 </section>
 
@@ -86,7 +101,7 @@ details[open] .faq-icon{transform:rotate(45deg)}
     <div>
       <p style="font-family:Fraunces,serif;font-size:clamp(26px,3.2vw,36px);line-height:1.2;margin:0 0 18px">of high potential start-ups fail due to co-founder conflict.</p>
       <p class="fine" style="margin:0 0 24px">Source: Noam Wasserman, The Founder’s Dilemmas</p>
-      <p class="body">And now, with AI making it easier than ever to build, execute, and move fast, the real differentiator is becoming more human, not less.</p>
+      <p class="body">With AI making it easier than ever to build, execute, and move fast, the real differentiator is to become more human, not less.</p>
     </div>
   </div>
 </section>
@@ -124,22 +139,58 @@ details[open] .faq-icon{transform:rotate(45deg)}
 <section class="sec">
   <div class="eyebrow" style="color:#3DDBC4">// the process</div>
   <h2 class="h2">What to expect.</h2>
-  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
+  <div class="grid expect-grid">
     <div class="card" style="grid-column:1 / -1;border-radius:32px">
-      <img src="images/web/retreat-deck-gong.jpg" alt="A sunlit wooden deck among tall pines, with lounge seating, a rug, plants and a gong" style="width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 50%;display:block">
+      <div style="position:relative;width:100%;height:clamp(100px,22vw,300px);overflow:hidden;background:#0E0B1F">
+        <video data-mx-autoplay data-src="images/retreat-banner.mp4" poster="images/retreat-banner-poster.jpg" muted loop playsinline preload="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block"></video>
+        <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#17122E 0%,rgba(14,11,31,0) 30%,rgba(14,11,31,0) 65%,#0E0B1F 100%)"></div>
+      </div>
+      <script>
+      (function () {
+        var video = document.querySelector('video[data-mx-autoplay]');
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!video || reduce) return;
+        var loaded = false;
+        function load() {
+          if (loaded) return;
+          loaded = true;
+          window.removeEventListener('scroll', load);
+          video.muted = true;
+          video.defaultMuted = true;
+          video.playsInline = true;
+          video.loop = true;
+          video.src = video.dataset.src;
+          video.preload = 'auto';
+          var play = video.play();
+          if (play && play.catch) play.catch(function () {});
+        }
+        function init() {
+          if (window.scrollY > 0 || video.getBoundingClientRect().top < window.innerHeight) load();
+        }
+        window.addEventListener('scroll', load, { passive: true });
+        if (document.readyState === 'complete') init(); else window.addEventListener('load', init);
+        setTimeout(init, 600);
+      })();
+      </script>
       <div style="padding:clamp(28px,4vw,52px);max-width:880px;display:flex;flex-direction:column;justify-content:center">
         <div class="fine" style="color:#FF6B4A;font-size:15px">THE CORE · RESIDENTIAL RETREAT</div>
         <h3 class="h3" style="font-size:clamp(36px,5vw,60px);line-height:1.02;margin:12px 0 18px">The reset.</h3>
         <p class="lead" style="color:#F4EFE6;font-size:clamp(20px,2.3vw,24px);margin:0 0 20px">Step out of the office.<br>Step out of the loop.<br>Step into a brave, structured, deeply held space where the truth can finally breathe.</p>
-        <p class="body" style="font-size:18px;margin:0 0 18px">The retreat is immersive, creative, practical, and alive.<br>You will be supported by a team of experienced co-leadership coaches, conflict mediators, transformational facilitators and wellbeing practitioners with decades of experience facilitating high-stakes conversations and transformational spaces.<br>This is where you pause the default dynamic and enter a new field.</p>
-        <p class="body" style="font-size:18px;margin:0 0 18px">A small cohort of up to 10 vetted co-founders gathers in a beautiful nature-based setting for a weekend of relational repair, creative reconnection, nervous system recalibration, and practical partnership design.<br>You might start the day with a hot tub, sauna, cold plunge, sound meditation, or embodied practice.<br>Then you move into facilitated conversations, coaching, whole-group sessions, breakout work, and direct coaching support unleashing the real potential living inside your partnership.</p>
-        <p class="body" style="font-size:18px;margin:0 0 18px">You will learn the source code that makes high-performing co-leadership flow: how you practically build a strong relational foundation, and keep evolving it.<br>You will be with other co-founders who get it.<br>The relief of realizing, “Oh, we’re not the only ones with bugs in the relationship,” is real.</p>
+        <p class="body" style="font-size:18px;margin:0 0 18px">The retreat is immersive, creative, practical, and alive.</p>
+        <p class="body" style="font-size:18px;margin:0 0 18px">You will be supported by a team of experienced co-leadership coaches, conflict mediators, transformational facilitators and wellbeing practitioners with decades of experience facilitating high-stakes conversations and transformational spaces.</p>
+        <p class="body" style="font-size:18px;margin:0 0 18px">This is where you pause the default dynamic and enter a new field.</p>
+        <p class="body" style="font-size:18px;margin:0 0 18px">A small cohort of up to 10 vetted co-founders gathers in a beautiful nature-based setting for a weekend of relational repair, creative reconnection, nervous system recalibration, and practical partnership design.</p>
+        <p class="body" style="font-size:18px;margin:0 0 18px">You might start the day with a hot tub, sauna, cold plunge, sound meditation, or embodied practice.</p>
+        <p class="body" style="font-size:18px;margin:0 0 18px">Then you move into facilitated conversations, coaching, whole-group sessions, breakout work, and direct coaching support unleashing the real potential living inside your partnership.</p>
+        <p class="body" style="font-size:18px;margin:0 0 18px">You will learn the source code that makes high-performing co-leadership flow: how you practically build a strong relational foundation, and keep evolving it.</p>
+        <p class="body" style="font-size:18px;margin:0 0 18px">You will be with other co-founders who get it.</p>
+        <p class="body" style="font-size:18px;margin:0 0 18px">The relief of realizing, “Oh, we’re not the only ones with bugs in the relationship,” is real.</p>
         <p class="body" style="font-size:18px;margin:0 0 22px">And yes — relational work can be energizing.<br>Even fun.<br>Even beautiful.</p>
         <p class="getyou"><span class="fine" style="color:#F2C14E;font-size:15px">YOU GET ›</span> A personal energy boost, a relational reboot, shared language, clearer agreements, confidence in how to move forward, and a practical way to navigate your day to day with more ease.</p>
       </div>
     </div>
     <div class="card">
-      <img src="images/web/retreat-living-room.jpg" alt="A warm living room with wood ceilings and tall windows onto the trees" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block">
+      <img src="images/web/namethebug-insect.jpg" alt="A metallic green and orange insect resting on an orange leaf" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block">
       <div style="padding:clamp(24px,3vw,30px)">
         <div class="fine" style="color:#FF6B4A;font-size:15px">BEFORE · INTAKE</div>
         <h3 class="h3">Name the bug.</h3>
@@ -148,7 +199,7 @@ details[open] .faq-icon{transform:rotate(45deg)}
       </div>
     </div>
     <div class="card">
-      <img src="images/web/two-chairs-new-pov.jpg" alt="Two empty slatted lounge chairs facing a green lawn under an oak" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block">
+      <img src="images/web/rene-bohmer-YeUVDKZWSZ4-unsplash.jpg" alt="Abstract golden light streaks on a dark background" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block">
       <div style="padding:clamp(24px,3vw,30px)">
         <div class="fine" style="color:#FF6B4A;font-size:15px">AFTER · INTEGRATION</div>
         <h3 class="h3">The upgrade.</h3>
@@ -156,7 +207,7 @@ details[open] .faq-icon{transform:rotate(45deg)}
         <p class="getyou"><span class="fine" style="color:#F2C14E;font-size:15px">YOU GET ›</span> a relationship upgrade that gets installed into the real operating system of your company.</p>
       </div>
     </div>
-    <div class="card">
+    <div class="card" style="grid-column:1 / -1">
       <div style="padding:clamp(24px,3vw,30px)">
         <div class="fine" style="color:#FF6B4A;font-size:15px">OPTIONAL · CAN’T WAIT ’TIL FEBRUARY</div>
         <h3 class="h3">Already stuck in a loop with a decision that cannot wait?</h3>
@@ -166,7 +217,7 @@ details[open] .faq-icon{transform:rotate(45deg)}
           <li style="padding:12px 0;border-top:1px solid rgba(244,239,230,0.14)">Clarify what decision or repair is needed now</li>
           <li style="padding:12px 0;border-top:1px solid rgba(244,239,230,0.14);border-bottom:1px solid rgba(244,239,230,0.14)">Create a practical plan for how to move forward</li>
         </ul>
-        <a href="#apply" class="cta" style="background:#3DDBC4;color:#0E0B1F;font-size:16px;padding:16px 28px">Apply for support</a>
+        <a href="https://tally.so/r/6D2gdA" class="cta" style="background:#3DDBC4;color:#0E0B1F;font-size:16px;padding:16px 28px">Apply for support</a>
       </div>
     </div>
   </div>
@@ -187,42 +238,9 @@ details[open] .faq-icon{transform:rotate(45deg)}
       <div style="padding:28px;border-radius:24px;background:#0E0B1F"><div class="fine" style="color:#FF6B4A">07</div><h3 class="h3" style="font-size:24px;margin:12px 0 10px">A Felt Sense of Connection, Play, and Aliveness</h3><p class="body" style="font-size:17px">This is not a stiff corporate offsite. There will be wellness, nature, humor, sound, movement, yummy food, story, and play, because trust is not only built through serious conversations. It’s built through shared positive experience.</p></div>
       <div style="padding:28px;border-radius:24px;background:#0E0B1F"><div class="fine" style="color:#FF6B4A">08</div><h3 class="h3" style="font-size:24px;margin:12px 0 10px">A More Resilient Co-Founder Operating System</h3><p class="body" style="font-size:17px">You’ll get a shared language and practices, and deeper relational awareness that you can bring back into your day to day immediately.</p></div>
     </div>
-    <p style="font-family:Fraunces,serif;font-size:clamp(22px,2.6vw,30px);line-height:1.3;margin:clamp(40px,6vw,56px) 0 0;max-width:820px">Your co-founder relationship is not a “soft” part of the business. It is the field where decisions are made, risks are held, vision is clarified, and momentum is either created or drained. <em style="color:#F2C14E">This is where partnership becomes power.</em></p>
+    <p style="font-family:Fraunces,serif;font-size:clamp(22px,2.6vw,30px);line-height:1.3;margin:clamp(40px,6vw,56px) 0 0;width:100%;max-width:none">Your co-founder relationship is not a “soft” part of the business. It is the field where decisions are made, risks are held, vision is clarified, and momentum is either created or drained. <em style="color:#F2C14E">This is where partnership becomes power.</em></p>
   </div>
 </section>
-
-<!-- LODGE STRIP -->
-<section style="position:relative;height:clamp(100px,22vw,300px);overflow:hidden;background:#0E0B1F">
-  <video data-mx-autoplay data-src="images/retreat-banner.mp4" poster="images/retreat-banner-poster.jpg" muted loop playsinline preload="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block"></video>
-  <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#17122E 0%,rgba(14,11,31,0) 30%,rgba(14,11,31,0) 65%,#0E0B1F 100%)"></div>
-</section>
-<script>
-(function () {
-  var video = document.querySelector('video[data-mx-autoplay]');
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!video || reduce) return;
-  var loaded = false;
-  function load() {
-    if (loaded) return;
-    loaded = true;
-    window.removeEventListener('scroll', load);
-    video.muted = true;
-    video.defaultMuted = true;
-    video.playsInline = true;
-    video.loop = true;
-    video.src = video.dataset.src;
-    video.preload = 'auto';
-    var play = video.play();
-    if (play && play.catch) play.catch(function () {});
-  }
-  function init() {
-    if (window.scrollY > 0 || video.getBoundingClientRect().top < window.innerHeight) load();
-  }
-  window.addEventListener('scroll', load, { passive: true });
-  if (document.readyState === 'complete') init(); else window.addEventListener('load', init);
-  setTimeout(init, 600);
-})();
-</script>
 
 <!-- WHO -->
 <section class="sec" style="padding-top:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px">
@@ -257,11 +275,11 @@ details[open] .faq-icon{transform:rotate(45deg)}
 
 <!-- TEAM -->
 <section style="padding:clamp(64px,9vw,110px) clamp(20px,5.6vw,72px);background:#17122E;box-sizing:border-box">
-  <div style="max-width:1136px;margin:0 auto">
+  <div style="width:100%;margin:0 auto">
     <div class="eyebrow" style="color:#FF6B4A">// meet the team</div>
     <h2 class="h2">A force field for positive change.</h2>
-    <p class="body" style="max-width:860px;margin:0 0 16px">Our collective experience spans conflict mediation, transformational facilitation, co-founder support, men’s work, startup leadership, coaching, software engineering, sound healing, Zen practice, energy work, nervous system awareness, and creative ritual.</p>
-    <p class="body" style="max-width:860px;margin:0 0 clamp(40px,6vw,60px)">We are not here to flatten your partnership into a generic framework. We are here to help you see the pattern, work with the truth, and alchemize the tension into a more conscious way of leading together.</p>
+    <p class="body" style="font-size:20px;max-width:none;margin:0 0 16px">Our collective experience spans conflict mediation, transformational facilitation, co-founder support, men’s work, startup leadership, coaching, software engineering, sound healing, Zen practice, energy work, nervous system awareness, and creative ritual.</p>
+    <p class="body" style="font-size:20px;max-width:none;margin:0 0 clamp(40px,6vw,60px)">We are not here to flatten your partnership into a generic framework. We are here to help you see the pattern, work with the truth, and alchemize the tension into a more conscious way of leading together.</p>
     <div class="grid" style="gap:28px">
       <div class="card" style="background:#0E0B1F">
         <img src="images/web/Simone.jpg" alt="Portrait of Simone Torrey" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block">
@@ -319,20 +337,20 @@ details[open] .faq-icon{transform:rotate(45deg)}
 
 <!-- TESTIMONIALS -->
 <section class="sec">
-  <div class="eyebrow" style="color:#3DDBC4">// field notes from past cohorts</div>
+  <div class="eyebrow" style="color:#3DDBC4">// testimonials</div>
   <h2 class="h2" style="max-width:960px">The results are felt in the room, in the partnership, and in the way people lead.</h2>
   <div class="grid" style="gap:20px">
-    <div class="card" style="border-radius:24px;padding:30px"><div style="font-family:Fraunces,serif;font-size:58px;line-height:.6;color:#F2C14E" aria-hidden="true">“</div><p style="font-size:18px;margin:12px 0 18px">Coaching gave us a neutral space to reflect on how we work together and keep growing while staying true to our individual strengths.</p><div class="fine">Shirley &amp; Steve, Co-CEOs</div></div>
-    <div class="card" style="border-radius:24px;padding:30px"><div style="font-family:Fraunces,serif;font-size:58px;line-height:.6;color:#F2C14E" aria-hidden="true">“</div><p style="font-size:18px;margin:12px 0 18px">She helped us step back, work through decisions together, and distinguish what was urgent from what could wait. That gave us a steadier way to lead.</p><div class="fine">Kylie, Eric &amp; Jeremy, Co-Leaders</div></div>
-    <div class="card" style="border-radius:24px;padding:30px"><div style="font-family:Fraunces,serif;font-size:58px;line-height:.6;color:#F2C14E" aria-hidden="true">“</div><p style="font-size:18px;margin:12px 0 18px">Simone helped me find words that felt clear without shutting the other person down. I left with a different way to approach those conversations.</p><div class="fine">Jess, Co-founder</div></div>
-    <div class="card" style="border-radius:24px;padding:30px"><div style="font-family:Fraunces,serif;font-size:58px;line-height:.6;color:#F2C14E" aria-hidden="true">“</div><p style="font-size:18px;margin:12px 0 18px">Carley’s work challenged each of us to really think differently about how we come together in the workplace. As a senior leader tasked with transitioning a legacy organization, working with Carley was genuinely transformative.</p><div class="fine">Jess Sands, Non-profit Leadership</div></div>
-    <div class="card" style="border-radius:24px;padding:30px"><div style="font-family:Fraunces,serif;font-size:58px;line-height:.6;color:#F2C14E" aria-hidden="true">“</div><p style="font-size:18px;margin:12px 0 18px">Her energy, creativity, and personal touch were super inspiring for the team. Carley has a friendly style that encourages people to be engaged and give their best.</p><div class="fine">Richard Pieters, CEO of Triplebar</div></div>
-    <div class="card" style="border-radius:24px;padding:30px"><div style="font-family:Fraunces,serif;font-size:58px;line-height:.6;color:#F2C14E" aria-hidden="true">“</div><p style="font-size:18px;margin:12px 0 18px">I felt incredibly grounded, clear, and emotionally regulated. I entered a difficult conversation centered and open, which led to honest sharing and a much-needed resolution.</p><div class="fine">Suzanne Tan</div></div>
-    <div class="card" style="border-radius:24px;padding:30px"><div style="font-family:Fraunces,serif;font-size:58px;line-height:.6;color:#F2C14E" aria-hidden="true">“</div><p style="font-size:18px;margin:12px 0 18px">Carley stood out for her ability to create a genuine inner shift.</p><div class="fine">Jack Childs, Founder, Hockey Mentors CIC</div></div>
-    <div class="card" style="border-radius:24px;padding:30px"><div style="font-family:Fraunces,serif;font-size:58px;line-height:.6;color:#F2C14E" aria-hidden="true">“</div><p style="font-size:18px;margin:12px 0 18px">She held such attuned presence, allowing me to uncover truths I didn’t even have words for before.</p><div class="fine">Dr. P.F., Clinical Psychologist</div></div>
-    <div class="card" style="border-radius:24px;padding:30px"><div style="font-family:Fraunces,serif;font-size:58px;line-height:.6;color:#F2C14E" aria-hidden="true">“</div><p style="font-size:18px;margin:12px 0 18px">I’ve never felt so relaxed as I did with Janine. She creates a nurturing, restorative experience from start to finish.</p><div class="fine">Katherine D.</div></div>
-    <div class="card" style="border-radius:24px;padding:30px"><div style="font-family:Fraunces,serif;font-size:58px;line-height:.6;color:#F2C14E" aria-hidden="true">“</div><p style="font-size:18px;margin:12px 0 18px">Janine holds ancient vocal codes, and they absolutely create and transform sacred space.</p><div class="fine">Dani F.</div></div>
-    <div class="card" style="border-radius:24px;padding:30px"><div style="font-family:Fraunces,serif;font-size:58px;line-height:.6;color:#F2C14E" aria-hidden="true">“</div><p style="font-size:18px;margin:12px 0 18px">I feel so much lighter today.</p><div class="fine">S.T.</div></div>
+    <figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">Coaching gave us a neutral space to reflect on how we work together and keep growing while staying true to our individual strengths.</blockquote><figcaption class="mxv-by"><img src="images/web/Simone.jpg" alt="" loading="lazy"><span><span class="mxv-name">Shirley &amp; Steve, Co-CEOs</span><span class="mxv-with">with Simone Torrey</span></span></figcaption></figure>
+    <figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">She helped us step back, work through decisions together, and distinguish what was urgent from what could wait. That gave us a steadier way to lead.</blockquote><figcaption class="mxv-by"><img src="images/web/Simone.jpg" alt="" loading="lazy"><span><span class="mxv-name">Kylie, Eric &amp; Jeremy, Co-Leaders</span><span class="mxv-with">with Simone Torrey</span></span></figcaption></figure>
+    <figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">Simone helped me find words that felt clear without shutting the other person down. I left with a different way to approach those conversations.</blockquote><figcaption class="mxv-by"><img src="images/web/Simone.jpg" alt="" loading="lazy"><span><span class="mxv-name">Jess, Co-founder</span><span class="mxv-with">with Simone Torrey</span></span></figcaption></figure>
+    <figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">Carley’s work challenged each of us to really think differently about how we come together in the workplace. As a senior leader tasked with transitioning a legacy organization, working with Carley was genuinely transformative.</blockquote><figcaption class="mxv-by"><img src="images/Carley.jpeg" alt="" loading="lazy"><span><span class="mxv-name">Jess Sands, Non-profit Leadership</span><span class="mxv-with">with Carley Corrado</span></span></figcaption></figure>
+    <figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">Her energy, creativity, and personal touch were super inspiring for the team. Carley has a friendly style that encourages people to be engaged and give their best.</blockquote><figcaption class="mxv-by"><img src="images/Carley.jpeg" alt="" loading="lazy"><span><span class="mxv-name">Richard Pieters, CEO of Triplebar</span><span class="mxv-with">with Carley Corrado</span></span></figcaption></figure>
+    <figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">I felt incredibly grounded, clear, and emotionally regulated. I entered a difficult conversation centered and open, which led to honest sharing and a much-needed resolution.</blockquote><figcaption class="mxv-by"><img src="images/Carley.jpeg" alt="" loading="lazy"><span><span class="mxv-name">Suzanne Tan</span><span class="mxv-with">with Carley Corrado</span></span></figcaption></figure>
+    <figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">Carley stood out for her ability to create a genuine inner shift.</blockquote><figcaption class="mxv-by"><img src="images/Carley.jpeg" alt="" loading="lazy"><span><span class="mxv-name">Jack Childs, Founder, Hockey Mentors CIC</span><span class="mxv-with">with Carley Corrado</span></span></figcaption></figure>
+    <figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">She held such attuned presence, allowing me to uncover truths I didn’t even have words for before.</blockquote><figcaption class="mxv-by"><img src="images/Carley.jpeg" alt="" loading="lazy"><span><span class="mxv-name">Dr. P.F., Clinical Psychologist</span><span class="mxv-with">with Carley Corrado</span></span></figcaption></figure>
+    <figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">I’ve never felt so relaxed as I did with Janine. She creates a nurturing, restorative experience from start to finish.</blockquote><figcaption class="mxv-by"><img src="images/web/j9.jpg" alt="" loading="lazy"><span><span class="mxv-name">Katherine D.</span><span class="mxv-with">with Janine Cook, j9 the Angel</span></span></figcaption></figure>
+    <figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">Janine holds ancient vocal codes, and they absolutely create and transform sacred space.</blockquote><figcaption class="mxv-by"><img src="images/web/j9.jpg" alt="" loading="lazy"><span><span class="mxv-name">Dani F.</span><span class="mxv-with">with Janine Cook, j9 the Angel</span></span></figcaption></figure>
+    <figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">I came to you feeling heavy and left feeling so much lighter. You're magical!</blockquote><figcaption class="mxv-by"><img src="images/web/j9.jpg" alt="" loading="lazy"><span><span class="mxv-name">S.T.</span><span class="mxv-with">with Janine Cook, j9 the Angel</span></span></figcaption></figure>
   </div>
 </section>
 
@@ -343,7 +361,7 @@ details[open] .faq-icon{transform:rotate(45deg)}
       <div class="fine" style="color:#0E0B1F;font-weight:700;font-size:15px;margin-bottom:14px">INVESTMENT</div>
       <div style="font-family:Fraunces,serif;font-weight:700;font-size:clamp(64px,10vw,112px);line-height:.9;letter-spacing:-.03em">$22,222</div>
       <div style="font-size:21px;margin:14px 0 26px">per co-leadership pair</div>
-      <a href="#apply" class="cta" style="background:#0E0B1F;color:#F4EFE6">Apply now</a>
+      <a href="https://tally.so/r/6D2gdA" class="cta" style="background:#0E0B1F;color:#F4EFE6">Apply now</a>
     </div>
     <div style="font-size:18px">
       <div style="padding:18px 0;border-top:2px solid #0E0B1F"><strong>Pay in full:</strong> $22,222</div>
@@ -372,7 +390,7 @@ details[open] .faq-icon{transform:rotate(45deg)}
     <h2 style="font-family:Fraunces,serif;font-weight:700;font-size:clamp(36px,6vw,72px);line-height:1.04;letter-spacing:-.02em;margin:0 0 26px">Strong individual partners. <em style="color:#FF6B4A;font-weight:400">One powerful relationship.</em></h2>
     <p class="lead" style="max-width:720px;margin:0 auto 14px">For co-founders, co-leaders, successor pairs, and strategic project partners ready to invest in the relationship at the center of the work.</p>
     <p class="lead" style="max-width:720px;margin:0 auto 40px">Because your vision does not just need strong leaders. <strong>It needs leaders who know how to lead together.</strong></p>
-    <a href="#apply" class="cta" style="font-size:19px;padding:20px 36px;background:#FF6B4A;color:#0E0B1F">Apply now</a>
+    <a href="https://tally.so/r/6D2gdA" class="cta" style="font-size:19px;padding:20px 36px;background:#FF6B4A;color:#0E0B1F">Apply now</a>
   </div>
 </section>
 
@@ -380,6 +398,8 @@ details[open] .faq-icon{transform:rotate(45deg)}
 <footer class="sec" style="padding-top:40px;padding-bottom:40px;border-top:1px solid rgba(244,239,230,0.14);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px">
   <span style="font-family:Fraunces,serif;font-style:italic;font-size:20px;color:#F4EFE6">MutuAlchemy · The Co-Leadership Lab</span>
   <span class="fine">Strict confidentiality · All co-leaders attend · Limited to 10 vetted co-founders per cohort</span>
+  <span class="fine">Photo by <a href="https://unsplash.com/@shocking57?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" style="text-decoration:underline">Stephen Hocking</a> on <a href="https://unsplash.com/photos/green-and-orange-bug-iDKN0kJHyts?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" style="text-decoration:underline">Unsplash</a></span>
+  <span class="fine">Photo by <a href="https://unsplash.com/@qrenep?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" style="text-decoration:underline">Rene Böhmer</a> on <a href="https://unsplash.com/photos/a-very-long-line-of-yellow-lines-on-a-black-background-YeUVDKZWSZ4?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" style="text-decoration:underline">Unsplash</a></span>
 </footer>
 
 </div>
