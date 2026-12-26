@@ -35,20 +35,65 @@ details[open] .faq-icon{transform:rotate(45deg)}
 .mxv-by>span{display:flex;min-width:0;flex-direction:column;gap:2px}
 .mxv-name{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#F2C14E;line-height:1.45}
 .mxv-with{font-size:13px;color:#B9B2C9;line-height:1.4}
+/* Accessibility helpers */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:16px;top:-60px;z-index:100;padding:10px 18px;border-radius:999px;background:#F2C14E;color:#0E0B1F;font-weight:700;text-decoration:none}
+.skip-link:focus{top:12px}
+.vid-toggle{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(244,239,230,.35);background:rgba(14,11,31,.55);color:#F4EFE6;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.vid-toggle:hover{background:rgba(14,11,31,.8)}
+.vid-toggle[hidden]{display:none!important}
+/* Outlined button: "talk to us" actions (filled orange stays for Apply) */
+.cta-outline{background:transparent;color:#F4EFE6;box-shadow:inset 0 0 0 1.5px rgba(244,239,230,.7);transition:box-shadow .2s,color .2s}
+.cta-outline:hover{color:#FF6B4A;box-shadow:inset 0 0 0 1.5px #FF6B4A}
+/* Secondary text links (next to buttons) */
+.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:18px 28px}
+.textlink{color:#F4EFE6;text-decoration:underline;text-decoration-color:rgba(244,239,230,.45);text-underline-offset:5px;text-decoration-thickness:1px;transition:text-decoration-color .2s,color .2s}
+.textlink{font-size:17px}
+.textlink:hover{color:#FF6B4A;text-decoration-color:#FF6B4A}
+.talk-label-line{font-size:18px;color:#DCD6E8;margin-right:6px}
+.talk-buttons{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:14px}
+@media(max-width:600px){.talk-label-line{flex-basis:100%;margin:0 0 2px}}
+.talk-buttons .cta{font-size:17px;padding:16px 28px;white-space:nowrap;min-width:230px;box-sizing:border-box;text-align:center}
+/* Sticky top bar */
+html{scroll-padding-top:84px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(14,11,31,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(244,239,230,.08)}
+@media(max-width:600px){
+  html{scroll-padding-top:72px}
+  .topbar nav{flex-wrap:nowrap!important;padding-top:10px!important;padding-bottom:10px!important}
+  .topbar nav>div{flex-wrap:nowrap!important;gap:10px!important}
+  .topbar svg{width:28px;height:28px}
+  .nav-logo{display:none}
+  .topbar nav>div{min-width:0}
+  .nav-tag{font-size:12px!important;letter-spacing:.06em!important;line-height:1.25!important}
+  .nav-cta{flex:none}
+}
+@media(max-width:360px){
+  .topbar nav>div{gap:8px!important}
+  .topbar svg{width:24px;height:24px}
+  .nav-tag{font-size:11px!important}
+  .nav-cta{font-size:14px!important;padding:9px 14px!important}
+  .nav-cta{font-size:15px!important;padding:10px 18px!important;white-space:nowrap}
+}
 </style>
 
 
-<div style="background:#0E0B1F;color:#F4EFE6;font-family:'Space Grotesk',sans-serif;font-size:18px;line-height:1.6;min-height:100%;overflow:hidden">
+<div style="background:#0E0B1F;color:#F4EFE6;font-family:'Space Grotesk',sans-serif;font-size:18px;line-height:1.6;min-height:100%;overflow-x:clip">
 
-<!-- NAV -->
-<nav class="sec" style="display:flex;justify-content:space-between;align-items:center;padding-top:24px;padding-bottom:24px;flex-wrap:wrap;gap:16px">
+<a class="skip-link" href="#content">Skip to content</a>
+
+<!-- NAV (sticky) -->
+<header class="topbar">
+<nav class="sec" style="display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px;flex-wrap:wrap;gap:16px">
   <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#F2C14E" stroke-width="1.5"></circle><polygon points="17,5 29,25 5,25" fill="none" stroke="#FF6B4A" stroke-width="1.8"></polygon><circle cx="17" cy="17" r="3" fill="#F2C14E"></circle></svg>
-    <span style="font-family:Fraunces,serif;font-style:italic;font-weight:600;font-size:26px">MutuAlchemy</span>
-    <span style="font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.12em;color:#B9B2C9;text-transform:uppercase">The Co-Leadership Lab</span>
+    <span class="nav-logo" style="font-family:Fraunces,serif;font-style:italic;font-weight:600;font-size:26px">MutuAlchemy</span>
+    <span class="nav-tag" style="font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.12em;color:#B9B2C9;text-transform:uppercase">The Co-Leadership Lab</span>
   </div>
-  <a href="https://tally.so/r/6D2gdA" class="cta" style="font-size:16px;padding:12px 22px;background:#FF6B4A;color:#0E0B1F">Apply now</a>
+  <a href="https://tally.so/r/6D2gdA" class="cta nav-cta" style="font-size:16px;padding:12px 22px;background:#FF6B4A;color:#0E0B1F">Apply now</a>
 </nav>
+</header>
+
+<main id="content">
 
 <!-- HERO -->
 <section class="sec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(40px,5vw,56px);align-items:center;padding-top:clamp(32px,5vw,56px)">
@@ -58,7 +103,10 @@ details[open] .faq-icon{transform:rotate(45deg)}
     <p class="fine" style="color:#3DDBC4;font-size:16px;margin:0 0 10px">Next Bay Area retreat: February 19–21, 2027</p>
     <p class="body" style="margin:0 0 6px">Strict confidentiality. All co-leaders attend.</p>
     <p class="body" style="margin:0 0 36px">Limited to 10 vetted co-founders per cohort.</p>
-    <a href="https://tally.so/r/6D2gdA" class="cta" style="font-size:19px;padding:20px 34px;background:#FF6B4A;color:#0E0B1F;box-shadow:0 0 0 6px rgba(255,107,74,0.18)">Apply now</a>
+    <div class="hero-actions">
+      <a href="https://tally.so/r/6D2gdA" class="cta" style="font-size:19px;padding:20px 34px;background:#FF6B4A;color:#0E0B1F;box-shadow:0 0 0 6px rgba(255,107,74,0.18)">Apply now</a>
+      <a href="#connect" class="textlink">Not ready to apply? Let’s chat.</a>
+    </div>
   </div>
   <div style="position:relative">
     <img src="images/web/cofounders-in-retreat.jpg" alt="Retreat guests relaxing together in a sunlit living room with wood ceilings and forest views" style="width:100%;aspect-ratio:4/5;object-fit:cover;object-position:42% 50%;border-radius:200px 200px 28px 28px;display:block">
@@ -83,7 +131,7 @@ details[open] .faq-icon{transform:rotate(45deg)}
 <!-- LOOP -->
 <section class="sec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(40px,6vw,72px);align-items:center">
   <div>
-    <div class="eyebrow" style="color:#FF6B4A">// the loop you already know</div>
+    <div class="eyebrow" style="color:#3DDBC4"><span aria-hidden="true">// </span>the loop you already know</div>
     <p class="lead" style="color:#B9B2C9">And yet this relationship is the core infrastructure.</p>
   </div>
   <div class="fine" style="background:#17122E;border-radius:22px;padding:clamp(20px,3vw,28px) clamp(20px,3vw,32px);border:1px solid rgba(244,239,230,0.1)">
@@ -109,7 +157,7 @@ details[open] .faq-icon{transform:rotate(45deg)}
 
 <!-- CAPABILITIES -->
 <section class="sec">
-  <div class="eyebrow" style="color:#3DDBC4">// the founders who thrive next</div>
+  <div class="eyebrow" style="color:#3DDBC4"><span aria-hidden="true">// </span>the founders who thrive next</div>
   <h2 class="h2" style="max-width:900px">They will be the ones who can…</h2>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))">
     <div style="border:1px solid rgba(244,239,230,0.14);border-radius:20px;padding:26px"><div class="fine" style="color:#F2C14E">01</div><div style="font-size:21px;margin-top:14px;line-height:1.3">Choose what matters most</div></div>
@@ -136,15 +184,27 @@ details[open] .faq-icon{transform:rotate(45deg)}
   </div>
 </section>
 
+<!-- COST -->
+<section class="sec" style="padding-top:0">
+  <div style="max-width:980px">
+    <div class="eyebrow" style="color:#3DDBC4"><span aria-hidden="true">// </span>the cost of working around it</div>
+    <h2 class="h2">It doesn’t have to be all bad for it to be costing you.</h2>
+    <p class="body" style="font-size:19px;margin:0 0 18px">Sometimes the most expensive dynamics are the ones you’ve learned to work around: the conversation you keep postponing, the decision that keeps looping, the tension that gets rationalized because the business is still growing.</p>
+    <p class="body" style="font-size:19px;margin:0 0 32px">High-functioning founders are often incredibly skilled at moving forward while bypassing what is happening underneath. But avoidance is not neutral. It costs energy, speed, trust, creativity, and the full potential of what you are building together. And it will negatively influence your company culture.</p>
+    <p style="font-family:Fraunces,serif;font-size:clamp(22px,2.6vw,28px);line-height:1.35;margin:0;padding-left:clamp(18px,2.4vw,28px);border-left:3px solid #FF6B4A">The question is not, “Is this bad enough to address?”<br><em style="color:#FF6B4A">The question is, “What becomes possible when we stop managing around it and actually tend to it?”</em></p>
+  </div>
+</section>
+
 <!-- WHAT TO EXPECT -->
 <section class="sec">
-  <div class="eyebrow" style="color:#3DDBC4">// the process</div>
+  <div class="eyebrow" style="color:#3DDBC4"><span aria-hidden="true">// </span>the process</div>
   <h2 class="h2">What to expect.</h2>
   <div class="grid expect-grid">
     <div class="card" style="grid-column:1 / -1;border-radius:32px">
       <div style="position:relative;width:100%;height:clamp(100px,22vw,300px);overflow:hidden;background:#0E0B1F">
         <video data-mx-autoplay data-src="images/retreat-banner.mp4" poster="images/retreat-banner-poster.jpg" muted loop playsinline preload="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block"></video>
         <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#17122E 0%,rgba(14,11,31,0) 30%,rgba(14,11,31,0) 65%,#0E0B1F 100%)"></div>
+        <button type="button" class="vid-toggle" aria-label="Pause background video" hidden><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="2" width="3" height="10" rx="1" fill="currentColor"/><rect x="8.5" y="2" width="3" height="10" rx="1" fill="currentColor"/></svg></button>
       </div>
       <script>
       (function () {
@@ -164,6 +224,15 @@ details[open] .faq-icon{transform:rotate(45deg)}
           video.preload = 'auto';
           var play = video.play();
           if (play && play.catch) play.catch(function () {});
+          var PAUSE_ICON = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="2" width="3" height="10" rx="1" fill="currentColor"/><rect x="8.5" y="2" width="3" height="10" rx="1" fill="currentColor"/></svg>', PLAY_ICON = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 2.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L4.4 1.7a.6.6 0 0 0-.9.5z" fill="currentColor"/></svg>';
+          var btn = video.parentNode.querySelector('.vid-toggle');
+          if (btn) {
+            btn.hidden = false;
+            btn.addEventListener('click', function () {
+              if (video.paused) { video.play(); btn.setAttribute('aria-label', 'Pause background video'); btn.innerHTML = PAUSE_ICON; }
+              else { video.pause(); btn.setAttribute('aria-label', 'Play background video'); btn.innerHTML = PLAY_ICON; }
+            });
+          }
         }
         function init() {
           if (window.scrollY > 0 || video.getBoundingClientRect().top < window.innerHeight) load();
@@ -210,15 +279,20 @@ details[open] .faq-icon{transform:rotate(45deg)}
     </div>
     <div class="card" style="grid-column:1 / -1">
       <div style="padding:clamp(24px,3vw,30px)">
-        <div class="fine" style="color:#FF6B4A;font-size:15px">OPTIONAL · CAN’T WAIT ’TIL FEBRUARY</div>
-        <h3 class="h3">Already stuck in a loop with a decision that cannot wait?</h3>
-        <p class="body" style="font-size:17px;margin:0 0 18px">This package is for co-founders who need immediate support with a stalled decision, disagreement or conflict that is affecting the business.</p>
+        <div class="fine" style="color:#FF6B4A;font-size:15px">IMMEDIATE SUPPORT PACKAGE</div>
+        <h3 class="h3">Need immediate support with a decision or conflict that is affecting the business?</h3>
+        <p class="body" style="font-size:17px;margin:0 0 14px">If you can’t wait ’til the retreat in Feb, we can start supporting you now.</p>
+        <p class="body" style="font-size:17px;margin:0 0 14px">If you’re stuck in a loop around a high-stakes decision, disagreement, or repair conversation, this private co-founder mediation or coaching support package gives you a facilitated space to get underneath the surface, interrupt the pattern, and identify the next right move.</p>
+        <p class="body" style="font-size:17px;margin:0 0 30px;color:#F4EFE6;font-style:italic">Not because everything is broken – but because the current pattern is already costing you.</p>
+        <p class="fine" style="color:#F2C14E;font-size:15px;letter-spacing:.06em;margin:0 0 6px">TOGETHER, WE’LL HELP YOU ›</p>
         <ul style="margin:0 0 24px;padding:0;list-style:none;font-size:17px">
-          <li style="padding:12px 0;border-top:1px solid rgba(244,239,230,0.14)">Name the real issue without collapsing into blame</li>
-          <li style="padding:12px 0;border-top:1px solid rgba(244,239,230,0.14)">Clarify what decision or repair is needed now</li>
-          <li style="padding:12px 0;border-top:1px solid rgba(244,239,230,0.14);border-bottom:1px solid rgba(244,239,230,0.14)">Create a practical plan for how to move forward</li>
+          <li style="display:flex;gap:16px;align-items:baseline;padding:12px 0;color:#B9B2C9;border-top:1px solid rgba(244,239,230,0.14)"><span class="fine" style="color:#F2C14E;flex:none">01</span><span>Identify the real issue underneath the disagreement</span></li>
+          <li style="display:flex;gap:16px;align-items:baseline;padding:12px 0;color:#B9B2C9;border-top:1px solid rgba(244,239,230,0.14)"><span class="fine" style="color:#F2C14E;flex:none">02</span><span>Move out of blame, defensiveness, or avoidance</span></li>
+          <li style="display:flex;gap:16px;align-items:baseline;padding:12px 0;color:#B9B2C9;border-top:1px solid rgba(244,239,230,0.14)"><span class="fine" style="color:#F2C14E;flex:none">03</span><span>Clarify the decision or repair that needs to happen now</span></li>
+          <li style="display:flex;gap:16px;align-items:baseline;padding:12px 0;color:#B9B2C9;border-top:1px solid rgba(244,239,230,0.14)"><span class="fine" style="color:#F2C14E;flex:none">04</span><span>Establish a practical plan for moving forward</span></li>
+          <li style="display:flex;gap:16px;align-items:baseline;padding:12px 0;color:#B9B2C9;border-top:1px solid rgba(244,239,230,0.14);border-bottom:1px solid rgba(244,239,230,0.14)"><span class="fine" style="color:#F2C14E;flex:none">05</span><span>Protect the business from the cost of continued looping</span></li>
         </ul>
-        <a href="https://tally.so/r/6D2gdA" class="cta" style="background:#3DDBC4;color:#0E0B1F;font-size:16px;padding:16px 28px">Apply for support</a>
+        <a href="https://cal.com/simonetorrey/15min" target="_blank" rel="noopener" class="cta cta-outline" style="font-size:16px;padding:16px 28px">Book a call with Simone<span class="sr-only"> (opens in new tab)</span></a>
       </div>
     </div>
   </div>
@@ -227,7 +301,7 @@ details[open] .faq-icon{transform:rotate(45deg)}
 <!-- OUTCOMES -->
 <section style="padding:clamp(64px,9vw,110px) clamp(20px,5.6vw,72px);background:#17122E;box-sizing:border-box">
   <div style="max-width:1136px;margin:0 auto">
-    <div class="eyebrow" style="color:#F2C14E">// what you leave with</div>
+    <div class="eyebrow" style="color:#3DDBC4"><span aria-hidden="true">// </span>what you leave with</div>
     <h2 class="h2">You’ll leave with what matters most to you.</h2>
     <div class="grid" style="gap:20px">
       <div style="padding:28px;border-radius:24px;background:#0E0B1F"><div class="fine" style="color:#FF6B4A">01</div><h3 class="h3" style="font-size:24px;margin:12px 0 10px">A Clearer Shared Vision</h3><p class="body" style="font-size:17px">You’ll reconnect to the deeper “why” of your partnership and clarify where you’re going together, not just as a company, but as humans leading something that matters.</p></div>
@@ -276,7 +350,7 @@ details[open] .faq-icon{transform:rotate(45deg)}
 <!-- TEAM -->
 <section style="padding:clamp(64px,9vw,110px) clamp(20px,5.6vw,72px);background:#17122E;box-sizing:border-box">
   <div style="width:100%;margin:0 auto">
-    <div class="eyebrow" style="color:#FF6B4A">// meet the team</div>
+    <div class="eyebrow" style="color:#3DDBC4"><span aria-hidden="true">// </span>meet the team</div>
     <h2 class="h2">We bring out the best between you.</h2>
     <p class="body" style="font-size:20px;max-width:none;margin:0 0 clamp(40px,6vw,60px)">We’ve lived the ambition, the pressure, and the longing for a way of working that feels more aligned. We’re company-builders and pattern-seers, engineers, scientists and creatives, mediators and guides. Our magic is in what we bring together: different disciplines, lived experience, and a shared commitment to helping you bring your distinct gifts fully into the partnership - and distill the magic between you.</p>
     <div class="grid" style="gap:28px">
@@ -336,7 +410,7 @@ details[open] .faq-icon{transform:rotate(45deg)}
 
 <!-- TESTIMONIALS -->
 <section class="sec">
-  <div class="eyebrow" style="color:#3DDBC4">// testimonials</div>
+  <div class="eyebrow" style="color:#3DDBC4"><span aria-hidden="true">// </span>testimonials</div>
   <h2 class="h2" style="max-width:960px">The results are felt in the room, in the partnership, and in the way people lead.</h2>
   <div class="grid" style="gap:20px">
     <figure class="mxv-card"><div class="mxv-mark" aria-hidden="true">“</div><blockquote class="mxv-q">Coaching gave us a neutral space to reflect on how we work together and keep growing while staying true to our individual strengths.</blockquote><figcaption class="mxv-by"><img src="images/web/Simone.jpg" alt="" loading="lazy"><span><span class="mxv-name">Shirley &amp; Steve, Co-CEOs</span><span class="mxv-with">with Simone Torrey</span></span></figcaption></figure>
@@ -357,7 +431,7 @@ details[open] .faq-icon{transform:rotate(45deg)}
 <section id="apply" class="sec" style="padding-top:40px">
   <div style="background:#FF6B4A;color:#0E0B1F;border-radius:36px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(28px,4vw,48px);align-items:center">
     <div>
-      <div class="fine" style="color:#0E0B1F;font-weight:700;font-size:15px;margin-bottom:14px">INVESTMENT</div>
+      <h2 class="fine" style="color:#0E0B1F;font-weight:700;font-size:15px;margin:0 0 14px">INVESTMENT</h2>
       <div style="font-family:Fraunces,serif;font-weight:700;font-size:clamp(64px,10vw,112px);line-height:.9;letter-spacing:-.03em">$22,222</div>
       <div style="font-size:21px;margin:14px 0 26px">per co-leadership pair</div>
       <a href="https://tally.so/r/6D2gdA" class="cta" style="background:#0E0B1F;color:#F4EFE6">Apply now</a>
@@ -373,7 +447,7 @@ details[open] .faq-icon{transform:rotate(45deg)}
 
 <!-- FAQ -->
 <section class="sec" style="max-width:1040px">
-  <div class="eyebrow" style="color:#FF6B4A">// questions</div>
+  <h2 class="eyebrow" style="color:#3DDBC4;font-weight:400"><span aria-hidden="true">// </span>questions</h2>
   <details style="border-top:1px solid rgba(244,239,230,0.14);padding:24px 0"><summary style="cursor:pointer;font-family:Fraunces,serif;font-size:clamp(20px,2.4vw,26px);display:flex;justify-content:space-between;gap:20px">Is this therapy? <span class="faq-icon" style="font-family:'JetBrains Mono',monospace;color:#FF6B4A;transition:transform .2s">+</span></summary><p class="body" style="margin:14px 0 0">No therapist, but maybe a cold plunge. MutuAlchemy is an experiential process informed by conflict facilitation, partnership coaching, research on the positive impact of nature, music and art on human connection, embodiment and alchemical principles.</p></details>
   <details style="border-top:1px solid rgba(244,239,230,0.14);padding:24px 0"><summary style="cursor:pointer;font-family:Fraunces,serif;font-size:clamp(20px,2.4vw,26px);display:flex;justify-content:space-between;gap:20px">Do we all have to attend? <span class="faq-icon" style="font-family:'JetBrains Mono',monospace;color:#FF6B4A;transition:transform .2s">+</span></summary><p class="body" style="margin:14px 0 0">Yes. The work happens between you.</p></details>
   <details style="border-top:1px solid rgba(244,239,230,0.14);padding:24px 0"><summary style="cursor:pointer;font-family:Fraunces,serif;font-size:clamp(20px,2.4vw,26px);display:flex;justify-content:space-between;gap:20px">We’re in conflict right now. Can we start? <span class="faq-icon" style="font-family:'JetBrains Mono',monospace;color:#FF6B4A;transition:transform .2s">+</span></summary><p class="body" style="margin:14px 0 0">Yes. We can start right away. Email <a href="mailto:simone@unfoldingflow.co" style="color:#F2C14E">Simone Torrey</a>.</p></details>
@@ -381,17 +455,23 @@ details[open] .faq-icon{transform:rotate(45deg)}
   <details style="border-top:1px solid rgba(244,239,230,0.14);border-bottom:1px solid rgba(244,239,230,0.14);padding:24px 0"><summary style="cursor:pointer;font-family:Fraunces,serif;font-size:clamp(20px,2.4vw,26px);display:flex;justify-content:space-between;gap:20px">When and where? <span class="faq-icon" style="font-family:'JetBrains Mono',monospace;color:#FF6B4A;transition:transform .2s">+</span></summary><p class="body" style="margin:14px 0 0">February retreat: 19–21. The Bay Area location is shared once your application is accepted.</p></details>
 </section>
 
-<!-- CLOSING -->
-<section style="position:relative;overflow:hidden;min-height:560px;display:flex;align-items:center;box-sizing:border-box">
+<!-- CLOSING / CONNECT -->
+<section id="connect" style="position:relative;overflow:hidden;min-height:560px;display:flex;align-items:center;box-sizing:border-box">
   <img src="images/web/two-chairs-new-pov.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
   <div style="position:absolute;inset:0;background:rgba(14,11,31,0.72)"></div>
   <div style="position:relative;max-width:1000px;margin:0 auto;padding:clamp(64px,9vw,100px) clamp(20px,5.6vw,72px);text-align:center;box-sizing:border-box">
-    <h2 style="font-family:Fraunces,serif;font-weight:700;font-size:clamp(36px,6vw,72px);line-height:1.04;letter-spacing:-.02em;margin:0 0 26px">Strong individual partners. <em style="color:#FF6B4A;font-weight:400">One powerful relationship.</em></h2>
-    <p class="lead" style="max-width:720px;margin:0 auto 14px">For co-founders, co-leaders, successor pairs, and strategic project partners ready to invest in the relationship at the center of the work.</p>
-    <p class="lead" style="max-width:720px;margin:0 auto 40px">Because your vision does not just need strong leaders. <strong>It needs leaders who know how to lead together.</strong></p>
-    <a href="https://tally.so/r/6D2gdA" class="cta" style="font-size:19px;padding:20px 36px;background:#FF6B4A;color:#0E0B1F">Apply now</a>
+    <h2 style="font-family:Fraunces,serif;font-weight:700;font-size:clamp(34px,5vw,60px);line-height:1.08;letter-spacing:-.02em;margin:0 0 26px;text-wrap:balance">An investment in the partnership at the heart of your business</h2>
+    <p class="lead" style="max-width:720px;margin:0 auto 14px">The Co-Leadership Lab is a comprehensive partnership development experience that begins before you arrive and continues long after the retreat ends.</p>
+    <p class="lead" style="max-width:720px;margin:0 auto 40px">Together, we’ll work with the real decisions, dynamics and possibilities shaping the future of your business.</p>
+    <div class="talk-buttons">
+      <span class="talk-label-line">Let’s talk</span>
+      <a href="https://calendly.com/ccorrado/20-minutes" target="_blank" rel="noopener" class="cta cta-outline">Chat with Carley<span class="sr-only"> (opens in new tab)</span></a>
+      <a href="https://cal.com/simonetorrey/15min" target="_blank" rel="noopener" class="cta cta-outline">Chat with Simone<span class="sr-only"> (opens in new tab)</span></a>
+    </div>
   </div>
 </section>
+
+</main>
 
 <!-- FOOTER -->
 <footer class="sec" style="padding-top:40px;padding-bottom:40px;border-top:1px solid rgba(244,239,230,0.14);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px">
